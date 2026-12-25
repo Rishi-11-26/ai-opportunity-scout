@@ -1,4 +1,303 @@
-[
+{
+ "health": {
+  "AICTE Internship Portal page": {
+   "detail": "11 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Adobe": {
+   "detail": "robots.txt could not be checked",
+   "fails": 1
+  },
+  "Adobe (university)": {
+   "detail": "robots.txt could not be checked",
+   "fails": 1
+  },
+  "Amazon": {
+   "detail": "50 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Anthropic": {
+   "detail": "736 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Code for GovTech page": {
+   "detail": "no readable dates (page needs JavaScript or has none)",
+   "fails": 1
+  },
+  "Devfolio": {
+   "detail": "20 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Devpost": {
+   "detail": "18 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "FastAPI release": {
+   "detail": "10 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Freshworks": {
+   "detail": "43 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "GitHub Blog": {
+   "detail": "10 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "GitHub new repositories": {
+   "detail": "10 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Google DeepMind": {
+   "detail": "100 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Google News leads": {
+   "detail": "43 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Google Research": {
+   "detail": "100 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Google Summer of Code page": {
+   "detail": "15 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Groww": {
+   "detail": "8 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Hugging Face": {
+   "detail": "100 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Infosys InStep page": {
+   "detail": "HTTP 403",
+   "fails": 1
+  },
+  "Inside Java": {
+   "detail": "10 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Intel": {
+   "detail": "robots.txt could not be checked",
+   "fails": 1
+  },
+  "LFX Mentorship page": {
+   "detail": "1 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "MLH Fellowship page": {
+   "detail": "1 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Mastercard": {
+   "detail": "robots.txt could not be checked",
+   "fails": 1
+  },
+  "Meesho": {
+   "detail": "63 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "NVIDIA": {
+   "detail": "robots.txt could not be checked",
+   "fails": 1
+  },
+  "NVIDIA Developer": {
+   "detail": "100 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "OpenAI": {
+   "detail": "1492 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Outreachy page": {
+   "detail": "10 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Paytm": {
+   "detail": "188 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "PhonePe": {
+   "detail": "HTTP 404",
+   "fails": 1
+  },
+  "Postman": {
+   "detail": "HTTP 404",
+   "fails": 1
+  },
+  "PyTorch release": {
+   "detail": "10 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Python Insider": {
+   "detail": "50 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Salesforce": {
+   "detail": "35 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Spring": {
+   "detail": "4 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Transformers release": {
+   "detail": "10 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Unstop competitions": {
+   "detail": "30 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Unstop hackathons": {
+   "detail": "30 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Unstop internships": {
+   "detail": "30 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "Visa": {
+   "detail": "0 listings returned",
+   "fails": 1
+  },
+  "Walmart Global Tech": {
+   "detail": "37 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "arXiv cs.AI": {
+   "detail": "453 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "arXiv cs.LG": {
+   "detail": "unreadable response",
+   "fails": 1
+  },
+  "scikit-learn release": {
+   "detail": "10 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  },
+  "vLLM release": {
+   "detail": "10 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
+  }
+ },
+ "items": {
+  "https://constructed-2026.devpost.com/": {
+   "deadline": "2026-12-29",
+   "deadline_at": "2026-12-29T23:59:00+05:30",
+   "fingerprint": "leapon|constructed2026|online|20261229",
+   "first_seen": "2026-12-26",
+   "kind": "Hackathon",
+   "last_seen": "2026-12-26",
+   "org": "LeapOn",
+   "reminders": {},
+   "source": "Devpost",
+   "status": "Potentially open — needs verification (platform listing)",
+   "title": "ConstructEd 2026",
+   "type": "platform",
+   "url": "https://constructed-2026.devpost.com/"
+  },
+  "https://forgehacks-december-2026.devpost.com/": {
+   "deadline": "2026-12-27",
+   "deadline_at": "2026-12-27T23:59:00+05:30",
+   "fingerprint": "forgehacks|forgehacksdecember2026|online|20261227",
+   "first_seen": "2026-12-26",
+   "kind": "Hackathon",
+   "last_seen": "2026-12-26",
+   "org": "ForgeHacks",
+   "reminders": {},
+   "source": "Devpost",
+   "status": "Potentially open — needs verification (platform listing)",
+   "title": "ForgeHacks December 2026",
+   "type": "platform",
+   "url": "https://forgehacks-december-2026.devpost.com/"
+  },
+  "https://genhacks-open.devpost.com/": {
+   "deadline": "2026-12-26",
+   "deadline_at": "2026-12-26T23:59:00+05:30",
+   "fingerprint": "shailsharaf|genhacks|online|20261226",
+   "first_seen": "2026-12-26",
+   "kind": "Hackathon",
+   "last_seen": "2026-12-26",
+   "org": "Shail & Sharaf",
+   "reminders": {},
+   "source": "Devpost",
+   "status": "Potentially open — needs verification (platform listing)",
+   "title": "GenHacks",
+   "type": "platform",
+   "url": "https://genhacks-open.devpost.com/"
+  },
+  "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOajVyY3hWQm5qZm1pTG5PTE5JbldmaWxsUDUwWlRpb1hKcjVQRS1DWFVlMnIyc0FYX2VmbmIwR0lTZm9qQkFLa295NHF1VjZGUXhnWlJtYW93U2trRDNZal9NN2JvWEVRbmhfSjJkSkJvazhJUmVBUW40eXNUZ2kteW45M1hMY1Y3SkNZVFluUzZZZnZUcWlKRXp4X2N6MFZjdHNWb0laNy1EQkZYWFljRHBsX1hYNno1elBGSTdtdUV1cC1tOHdoVEhRbS1qMFM0cnM1ZWpqdHIxNnNabTdLbGIwYko0MUFRbVlibGdtSdIB9AFBVV95cUxPTWxmS0lVNE50N3ZTRm5WMlV6c1JTTU5ONGZNOXF1U1VPWmF0cFBfdTFLOFJiYXp5NlBKTW5vd25TQmFEVDFQVjk3enE3LTBQTl9wcGNQNEpXYjJ0Skdnb0ZRY2V1dmFpdWhlZU9wd0FiVWtfLWdHQW5uWjU0dloyYmFzUi1XUkZfZWRHS0l1T0JGb25XenZIRU5IbWMxU1d2aUpZamhoVGZXY2R5eFctSk9weTlaeWdBRy1NelAxeVVfTHMtOExZSERuUi1JcmxnTlNreC1WX1gyTGF5bGNTMHZsZDlKU2hvMHNHb2diT0Z3ckVD": {
+   "deadline": null,
+   "deadline_at": "",
+   "fingerprint": "newsreport|harvardoffersuptors69lakhstipendforairesearchfellowshipwhocanapplyindiatoday||",
+   "first_seen": "2026-12-26",
+   "kind": "Lead",
+   "last_seen": "2026-12-26",
+   "org": "News report",
+   "reminders": {},
+   "source": "Google News",
+   "status": "Potentially open — needs verification (news report only)",
+   "title": "Harvard offers up to Rs 69 lakh stipend for AI research fellowship: Who can apply? - India Today",
+   "type": "lead",
+   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOajVyY3hWQm5qZm1pTG5PTE5JbldmaWxsUDUwWlRpb1hKcjVQRS1DWFVlMnIyc0FYX2VmbmIwR0lTZm9qQkFLa295NHF1VjZGUXhnWlJtYW93U2trRDNZal9NN2JvWEVRbmhfSjJkSkJvazhJUmVBUW40eXNUZ2kteW45M1hMY1Y3SkNZVFluUzZZZnZUcWlKRXp4X2N6MFZjdHNWb0laNy1EQkZYWFljRHBsX1hYNno1elBGSTdtdUV1cC1tOHdoVEhRbS1qMFM0cnM1ZWpqdHIxNnNabTdLbGIwYko0MUFRbVlibGdtSdIB9AFBVV95cUxPTWxmS0lVNE50N3ZTRm5WMlV6c1JTTU5ONGZNOXF1U1VPWmF0cFBfdTFLOFJiYXp5NlBKTW5vd25TQmFEVDFQVjk3enE3LTBQTl9wcGNQNEpXYjJ0Skdnb0ZRY2V1dmFpdWhlZU9wd0FiVWtfLWdHQW5uWjU0dloyYmFzUi1XUkZfZWRHS0l1T0JGb25XenZIRU5IbWMxU1d2aUpZamhoVGZXY2R5eFctSk9weTlaeWdBRy1NelAxeVVfTHMtOExZSERuUi1JcmxnTlNreC1WX1gyTGF5bGNTMHZsZDlKU2hvMHNHb2diT0Z3ckVD?oc=5"
+  },
+  "https://news.google.com/rss/articles/CBMiakFVX3lxTE5IUGh0SEI2OHhNclJ6RXdWNTVPZjlseVh6QXltWFJINVFwcDhMQ3ZEWHF5cUFkYU5rSlBtemQtcks1X1cwdjFQT0ZOSFBVTlQ3VUg3d0ZDN0NrdjJSek1ReGtaZFdWSXJGMmc": {
+   "deadline": null,
+   "deadline_at": "",
+   "fingerprint": "newsreport|alpicappliedresearchinternship2027agentreadinessairesearchopportunityinparisfranceglobalsouthopportunities||",
+   "first_seen": "2026-12-26",
+   "kind": "Lead",
+   "last_seen": "2026-12-26",
+   "org": "News report",
+   "reminders": {},
+   "source": "Google News",
+   "status": "Potentially open — needs verification (news report only)",
+   "title": "Alpic Applied Research Internship 2027: Agent Readiness – AI Research Opportunity in Paris, France - Global South Opportunities",
+   "type": "lead",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5IUGh0SEI2OHhNclJ6RXdWNTVPZjlseVh6QXltWFJINVFwcDhMQ3ZEWHF5cUFkYU5rSlBtemQtcks1X1cwdjFQT0ZOSFBVTlQ3VUg3d0ZDN0NrdjJSek1ReGtaZFdWSXJGMmc?oc=5"
+  }
+ },
+ "legacy_seen": [
   "1546fb97cc57c769eed2dc7f24217bfd2730383c5aee631aab8dcbdf33c397c3",
   "5149ace0ba3110285bb4ca1834bbc3837d117ea7e447bb7e9f2e153316aafb40",
   "5a8c9de0003d3de1f50ef1c7756d92608b2b3629267bbca2c463adacae4a5ee5",
@@ -24,4 +323,71 @@
   "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOa3Nqb1ZKSWtPZjlwYVBUV2dBZ1hRRF96b1E5OXNxTFExUERIYlloV0Jxb0pvYmdRMHBPdVB0ZnN1TF9vbTh5bTBLeFJZaGhjU09kSnNYVmkwQkRGcFdMWnJuZFJpRmcxWHR2aGNJbGUta0F0UGI2OERLVk45OXUxNDFrNWcwSTc4?oc=5",
   "https://news.google.com/rss/articles/CBMitwFBVV95cUxQNFVSSHFBcEVaejFfaElNSVlfZHZsV0NiNFR4VEhXLXpRMWtoNjRVQURjZ1lrYVVKN3JXamdtVEFncUdMdVZQZlBLWkVJZVJQcFozMnI3YWR3VlRlQk1iQ2R4SW9KSkhEVWo0UHpYZTNleWRMb2FKTURmTlFReVBVWHZPcE5wbzc2RmZYNGtvUDdaa2VodUpGQWFlb3ROVGNiMUFzX2N0QlhGTUZNRDF0YjBXTU5pT1k?oc=5",
   "https://news.google.com/rss/articles/CBMivgFBVV95cUxPS0QwWFowNEFsNUxLaW9rSVpTZFlhTDZsNnVkNF9MQlEtVG5oNlFvTjBhNDFVLXlDSXp0cGVPekE0ekFIQkhWU2hLQi1yMVd6djlxenBZTmthdjVaTXRhS050ak1NSlhvbHV1WE9qaU05bS1fRFNkSHgzX2kyUjRBTDBlOVJCenY0OUFBcUhfaHZvQ0UwOHVoeFUzZGFRaTlTXzNmQW1zSU5qLXRFbkxQVURVdFJtcWlGa003RGln0gHDAUFVX3lxTE5XWTRmM1JHcVl4bXJPX3dJeWZVSTRkLTRsVkNEbUd6V3VwWklFQzY5Nlpqa1dvR0NNMTNQZExrR1hpUHFtSEVMZ1E5WVJfZVVpdS1IeHctWkpObmpTX2VxeVVKU3VqSUsyY25jZnhTaXdIUm5wYjhNZXVHZS1BRXE5MW5Oc2EzdmExR1JiUGwxTVBNSE84eGtqWFlOLTExcVItRlhZU0lSMVBUdkYxUHJnOEZoQUhvMGFRMXlXT19wVlBSVQ?oc=5"
-]
+ ],
+ "programmes": {
+  "AICTE Internship Portal": {
+   "hash": "788d2fb4a3b690ff429a464d8392760fe9809ee5fd54e41b1caa11c9e4421f22",
+   "url": "https://internship.aicte-india.org/"
+  },
+  "Google Summer of Code": {
+   "hash": "eb6003b7b2974ca286d899fbb467a0ef10b9c859328117cb3ac81e8b18cf1650",
+   "url": "https://developers.google.com/open-source/gsoc/timeline"
+  },
+  "LFX Mentorship": {
+   "hash": "211158757e18d9f044bf18adfaf587984fb029d50d9e1b6d9b0da7cd9befe57f",
+   "url": "https://mentorship.lfx.linuxfoundation.org/"
+  },
+  "MLH Fellowship": {
+   "hash": "94bca616998451e39cfe5162d31818e770f83e89ea8be76d8083e9df18085f86",
+   "url": "https://fellowship.mlh.io/"
+  },
+  "Outreachy": {
+   "hash": "e57bba9e3d87fcaf849802f23466a824833bbfe3f58eeaf176497b71860c055a",
+   "url": "https://www.outreachy.org/apply/"
+  }
+ },
+ "runs": {
+  "first_run": "2026-12-26",
+  "last_daily": "2026-12-26"
+ },
+ "seen_tech": {
+  "https://arxiv.org/abs/2612.38043": "2026-12-26",
+  "https://github.com/vllm-project/vllm/releases/tag/v0.36.0": "2026-12-26",
+  "https://openai.com/index/chatgpt-financial-services-updates": "2026-12-26",
+  "https://openai.com/index/surprising-agent-behavior-in-eim1": "2026-12-26",
+  "https://spring.io/blog/2026/12/24/spring-kafka-4": "2026-12-26"
+ },
+ "tech_log": [
+  {
+   "date": "2026-12-26",
+   "score": 41,
+   "title": "vLLM v0.36.0",
+   "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0"
+  },
+  {
+   "date": "2026-12-26",
+   "score": 38,
+   "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+   "url": "https://openai.com/index/chatgpt-financial-services-updates"
+  },
+  {
+   "date": "2026-12-26",
+   "score": 33,
+   "title": "A Sonnet for Another Machine",
+   "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
+  },
+  {
+   "date": "2026-12-26",
+   "score": 29,
+   "title": "Social Lens: Simulating and Benchmarking the Social Behavior of Language Models in Social Deduction Games",
+   "url": "https://arxiv.org/abs/2612.38043"
+  },
+  {
+   "date": "2026-12-26",
+   "score": 28,
+   "title": "Spring for Apache Kafka 4.2.1, 4.1.4, and 4.0.10 Available",
+   "url": "https://spring.io/blog/2026/12/24/spring-kafka-4"
+  }
+ ],
+ "version": 2
+}
