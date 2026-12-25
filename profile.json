@@ -1,0 +1,56 @@
+
+{
+  "profile": {
+    "country": "India",
+    "state": "Telangana",
+    "education": "B.Tech Computer Science",
+    "graduation_year": 2029,
+    "student_level": "Early undergraduate",
+    "career_goal": "Software Development Engineer specializing in AI and ML"
+  },
+  "interests": [
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Deep Learning",
+    "Data Science",
+    "Python",
+    "Java",
+    "Backend Development",
+    "Software Engineering",
+    "Open Source",
+    "Generative AI",
+    "Developer Tools"
+  ],
+  "opportunities": {
+    "internships": true,
+    "hackathons": true,
+    "fellowships": true,
+    "student_programs": true,
+    "research_opportunities": true,
+    "competitions": true,
+    "remote_preferred": true,
+    "paid_preferred": true,
+    "unpaid_allowed": true,
+    "application_fee_allowed": false,
+    "training_fee_allowed": false,
+    "mentorship_preferred": true
+  },
+  "filters": {
+    "prioritize_indian_students": true,
+    "prioritize_first_and_second_year": true,
+    "include_remote_global_opportunities": true,
+    "exclude_senior_experience_roles": true,
+    "never_assume_eligibility": true,
+    "never_assume_compensation": true,
+    "never_assume_deadline": true
+  },
+  "notifications": {
+    "daily_briefing_ist": "08:00",
+    "urgent_deadline_alerts": true,
+    "weekly_review": true
+  },
+  "limits": {
+    "max_opportunities_per_day": 8,
+    "max_technology_updates_per_day": 5
+  }
+}
