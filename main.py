@@ -289,42 +289,82 @@ def save_seen(seen):
 # TELEGRAM NOTIFICATIONS
 # ==========================================
 
+
 def send_telegram(message):
     if not BOT_TOKEN or not CHAT_ID:
         raise RuntimeError(
             "Telegram credentials are not configured."
         )
 
+    # Telegram allows a maximum of 4096 characters.
+    # Keep a safety margin.
+    chunks = []
+    current = ""
+
+    for paragraph in message.split("\n\n"):
+        candidate = (
+            current + "\n\n" + paragraph
+            if current else paragraph
+        )
+
+        if len(candidate) <= 3500:
+            current = candidate
+        else:
+            if current:
+                chunks.append(current)
+
+            while len(paragraph) > 3500:
+                chunks.append(paragraph[:3500])
+                paragraph = paragraph[3500:]
+
+            current = paragraph
+
+    if current:
+        chunks.append(current)
+
     url = (
         f"https://api.telegram.org/"
         f"bot{BOT_TOKEN}/sendMessage"
     )
 
-    payload = urllib.parse.urlencode({
-        "chat_id": CHAT_ID,
-        "text": message,
-        "disable_web_page_preview": "true",
-    }).encode()
+    for chunk in chunks:
+        payload = urllib.parse.urlencode({
+            "chat_id": CHAT_ID,
+            "text": chunk,
+            "disable_web_page_preview": "true",
+        }).encode()
 
-    request = urllib.request.Request(
-        url,
-        data=payload,
-        headers={
-            "Content-Type":
-            "application/x-www-form-urlencoded"
-        },
-        method="POST",
-    )
+        request = urllib.request.Request(
+            url,
+            data=payload,
+            headers={
+                "Content-Type":
+                "application/x-www-form-urlencoded"
+            },
+            method="POST",
+        )
 
-    with urllib.request.urlopen(
-        request, timeout=20
-    ) as response:
-        result = json.loads(response.read())
+        try:
+            with urllib.request.urlopen(
+                request, timeout=20
+            ) as response:
+                result = json.loads(response.read())
 
-    if not result.get("ok"):
-        raise RuntimeError("Telegram delivery failed.")
+            if not result.get("ok"):
+                raise RuntimeError(
+                    f"Telegram API error: {result}"
+                )
 
-    print("Telegram message sent successfully.")
+            print("Telegram message sent successfully.")
+
+        except urllib.error.HTTPError as error:
+            details = error.read().decode(
+                "utf-8", errors="replace"
+            )
+            raise RuntimeError(
+                f"Telegram HTTP {error.code}: {details}"
+            ) from error
+
 
 
 # ==========================================
