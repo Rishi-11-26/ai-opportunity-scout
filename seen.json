@@ -7,11 +7,11 @@
   },
   "Adobe": {
    "detail": "robots.txt could not be checked",
-   "fails": 1
+   "fails": 2
   },
   "Adobe (university)": {
    "detail": "robots.txt could not be checked",
-   "fails": 1
+   "fails": 2
   },
   "Amazon": {
    "detail": "50 listings",
@@ -25,7 +25,7 @@
   },
   "Code for GovTech page": {
    "detail": "no readable dates (page needs JavaScript or has none)",
-   "fails": 1
+   "fails": 2
   },
   "Devfolio": {
    "detail": "20 listings",
@@ -63,7 +63,7 @@
    "last_ok": "2026-12-26"
   },
   "Google News leads": {
-   "detail": "43 listings",
+   "detail": "41 listings",
    "fails": 0,
    "last_ok": "2026-12-26"
   },
@@ -89,7 +89,7 @@
   },
   "Infosys InStep page": {
    "detail": "HTTP 403",
-   "fails": 1
+   "fails": 2
   },
   "Inside Java": {
    "detail": "10 listings",
@@ -98,7 +98,7 @@
   },
   "Intel": {
    "detail": "robots.txt could not be checked",
-   "fails": 1
+   "fails": 2
   },
   "LFX Mentorship page": {
    "detail": "1 listings",
@@ -112,7 +112,7 @@
   },
   "Mastercard": {
    "detail": "robots.txt could not be checked",
-   "fails": 1
+   "fails": 2
   },
   "Meesho": {
    "detail": "63 listings",
@@ -121,7 +121,7 @@
   },
   "NVIDIA": {
    "detail": "robots.txt could not be checked",
-   "fails": 1
+   "fails": 2
   },
   "NVIDIA Developer": {
    "detail": "100 listings",
@@ -145,11 +145,11 @@
   },
   "PhonePe": {
    "detail": "HTTP 404",
-   "fails": 1
+   "fails": 2
   },
   "Postman": {
    "detail": "HTTP 404",
-   "fails": 1
+   "fails": 2
   },
   "PyTorch release": {
    "detail": "10 listings",
@@ -193,7 +193,7 @@
   },
   "Visa": {
    "detail": "0 listings returned",
-   "fails": 1
+   "fails": 2
   },
   "Walmart Global Tech": {
    "detail": "37 listings",
@@ -201,13 +201,14 @@
    "last_ok": "2026-12-26"
   },
   "arXiv cs.AI": {
-   "detail": "453 listings",
+   "detail": "401 listings",
    "fails": 0,
    "last_ok": "2026-12-26"
   },
   "arXiv cs.LG": {
-   "detail": "unreadable response",
-   "fails": 1
+   "detail": "365 listings",
+   "fails": 0,
+   "last_ok": "2026-12-26"
   },
   "scikit-learn release": {
    "detail": "10 listings",
@@ -229,7 +230,9 @@
    "kind": "Hackathon",
    "last_seen": "2026-12-26",
    "org": "LeapOn",
-   "reminders": {},
+   "reminders": {
+    "3d": "2026-12-26"
+   },
    "source": "Devpost",
    "status": "Potentially open — needs verification (platform listing)",
    "title": "ConstructEd 2026",
@@ -244,7 +247,9 @@
    "kind": "Hackathon",
    "last_seen": "2026-12-26",
    "org": "ForgeHacks",
-   "reminders": {},
+   "reminders": {
+    "1d": "2026-12-26"
+   },
    "source": "Devpost",
    "status": "Potentially open — needs verification (platform listing)",
    "title": "ForgeHacks December 2026",
@@ -259,14 +264,34 @@
    "kind": "Hackathon",
    "last_seen": "2026-12-26",
    "org": "Shail & Sharaf",
-   "reminders": {},
+   "reminders": {
+    "1d": "2026-12-26"
+   },
    "source": "Devpost",
    "status": "Potentially open — needs verification (platform listing)",
    "title": "GenHacks",
    "type": "platform",
    "url": "https://genhacks-open.devpost.com/"
   },
+  "https://haxfinity.devfolio.co/": {
+   "deadline": "2027-01-10",
+   "deadline_at": "2027-01-10T23:59:00+05:30",
+   "eligibility_confidence": "partially_confirmed",
+   "fingerprint": "devfolioorganiser|haxfinity|myladiindia|20270110",
+   "first_seen": "2026-12-26",
+   "kind": "Hackathon",
+   "last_seen": "2026-12-26",
+   "org": "Devfolio organiser",
+   "reminders": {},
+   "source": "Devfolio",
+   "status": "Potentially open — needs verification (platform listing)",
+   "title": "haxfinity",
+   "type": "platform",
+   "url": "https://haxfinity.devfolio.co/",
+   "work_mode": "On-site"
+  },
   "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOajVyY3hWQm5qZm1pTG5PTE5JbldmaWxsUDUwWlRpb1hKcjVQRS1DWFVlMnIyc0FYX2VmbmIwR0lTZm9qQkFLa295NHF1VjZGUXhnWlJtYW93U2trRDNZal9NN2JvWEVRbmhfSjJkSkJvazhJUmVBUW40eXNUZ2kteW45M1hMY1Y3SkNZVFluUzZZZnZUcWlKRXp4X2N6MFZjdHNWb0laNy1EQkZYWFljRHBsX1hYNno1elBGSTdtdUV1cC1tOHdoVEhRbS1qMFM0cnM1ZWpqdHIxNnNabTdLbGIwYko0MUFRbVlibGdtSdIB9AFBVV95cUxPTWxmS0lVNE50N3ZTRm5WMlV6c1JTTU5ONGZNOXF1U1VPWmF0cFBfdTFLOFJiYXp5NlBKTW5vd25TQmFEVDFQVjk3enE3LTBQTl9wcGNQNEpXYjJ0Skdnb0ZRY2V1dmFpdWhlZU9wd0FiVWtfLWdHQW5uWjU0dloyYmFzUi1XUkZfZWRHS0l1T0JGb25XenZIRU5IbWMxU1d2aUpZamhoVGZXY2R5eFctSk9weTlaeWdBRy1NelAxeVVfTHMtOExZSERuUi1JcmxnTlNreC1WX1gyTGF5bGNTMHZsZDlKU2hvMHNHb2diT0Z3ckVD": {
+   "closed": false,
    "deadline": null,
    "deadline_at": "",
    "fingerprint": "newsreport|harvardoffersuptors69lakhstipendforairesearchfellowshipwhocanapplyindiatoday||",
@@ -295,6 +320,57 @@
    "title": "Alpic Applied Research Internship 2027: Agent Readiness – AI Research Opportunity in Paris, France - Global South Opportunities",
    "type": "lead",
    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5IUGh0SEI2OHhNclJ6RXdWNTVPZjlseVh6QXltWFJINVFwcDhMQ3ZEWHF5cUFkYU5rSlBtemQtcks1X1cwdjFQT0ZOSFBVTlQ3VUg3d0ZDN0NrdjJSek1ReGtaZFdWSXJGMmc?oc=5"
+  },
+  "https://unstop.com/hackathons/bengaluru-hacks-2027-dotrepo-corp-1891199": {
+   "deadline": "2027-01-17",
+   "deadline_at": "2027-01-17T23:59:00+05:30",
+   "eligibility_confidence": "partially_confirmed",
+   "fingerprint": "dotrepocorp|bengaluruhacks2027||20270117",
+   "first_seen": "2026-12-26",
+   "kind": "Hackathon",
+   "last_seen": "2026-12-26",
+   "org": "DotRepo Corp.",
+   "reminders": {},
+   "source": "Unstop",
+   "status": "Potentially open — needs verification (platform listing)",
+   "title": "Bengaluru Hacks 2027",
+   "type": "platform",
+   "url": "https://unstop.com/hackathons/bengaluru-hacks-2027-dotrepo-corp-1891199",
+   "work_mode": "Online"
+  },
+  "https://unstop.com/hackathons/codestorm-x-ai-cybersecurity-open-innovation-hackathon-rankup-1889876": {
+   "deadline": "2027-01-13",
+   "deadline_at": "2027-01-13T23:59:00+05:30",
+   "eligibility_confidence": "partially_confirmed",
+   "fingerprint": "rankup|codestormxaicybersecurityopeninnovationhackathon||20270113",
+   "first_seen": "2026-12-26",
+   "kind": "Hackathon",
+   "last_seen": "2026-12-26",
+   "org": "RANKUP",
+   "reminders": {},
+   "source": "Unstop",
+   "status": "Potentially open — needs verification (platform listing)",
+   "title": "CodeStorm X – AI Cybersecurity Open Innovation Hackathon",
+   "type": "platform",
+   "url": "https://unstop.com/hackathons/codestorm-x-ai-cybersecurity-open-innovation-hackathon-rankup-1889876",
+   "work_mode": "Online"
+  },
+  "https://unstop.com/internships/aiml-engineer-internship-inlighnx-global-pvt-ltd-1891961": {
+   "deadline": "2027-01-08",
+   "deadline_at": "2027-01-09T00:00:00+05:30",
+   "eligibility_confidence": "partially_confirmed",
+   "fingerprint": "inlighnxglobalpvtltd|aimlengineerinternship||20270108",
+   "first_seen": "2026-12-26",
+   "kind": "Internship",
+   "last_seen": "2026-12-26",
+   "org": "InLighnX Global Pvt. Ltd.",
+   "reminders": {},
+   "source": "Unstop",
+   "status": "Potentially open — needs verification (platform listing)",
+   "title": "AI/ML Engineer Internship",
+   "type": "platform",
+   "url": "https://unstop.com/internships/aiml-engineer-internship-inlighnx-global-pvt-ltd-1891961",
+   "work_mode": "Remote (eligible countries undisclosed)"
   }
  },
  "legacy_seen": [
@@ -352,7 +428,12 @@
  },
  "seen_tech": {
   "https://arxiv.org/abs/2612.38043": "2026-12-26",
+  "https://arxiv.org/abs/2612.40054": "2026-12-26",
+  "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents": "2026-12-26",
+  "https://github.com/pytorch/pytorch/releases/tag/trunk%2F13ad733645822ab20161fccf9f589d4e2851a994": "2026-12-26",
+  "https://github.com/pytorch/pytorch/releases/tag/trunk%2F33dc661b8474714314db8615d5377c87b293f52c": "2026-12-26",
   "https://github.com/vllm-project/vllm/releases/tag/v0.36.0": "2026-12-26",
+  "https://openai.com/index/animating-worlds": "2026-12-26",
   "https://openai.com/index/chatgpt-financial-services-updates": "2026-12-26",
   "https://openai.com/index/surprising-agent-behavior-in-eim1": "2026-12-26",
   "https://spring.io/blog/2026/12/24/spring-kafka-4": "2026-12-26"
@@ -387,6 +468,36 @@
    "score": 28,
    "title": "Spring for Apache Kafka 4.2.1, 4.1.4, and 4.0.10 Available",
    "url": "https://spring.io/blog/2026/12/24/spring-kafka-4"
+  },
+  {
+   "date": "2026-12-26",
+   "score": 33,
+   "title": "Bringing real-time security oversight to AI agents",
+   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+  },
+  {
+   "date": "2026-12-26",
+   "score": 33,
+   "title": "PyTorch trunk/33dc661b8474714314db8615d5377c87b293f52c: [dynamo] Read the deduplication configs once per graph (#211167)",
+   "url": "https://github.com/pytorch/pytorch/releases/tag/trunk%2F33dc661b8474714314db8615d5377c87b293f52c"
+  },
+  {
+   "date": "2026-12-26",
+   "score": 33,
+   "title": "PyTorch trunk/13ad733645822ab20161fccf9f589d4e2851a994: [aot_autograd] Don't import networkx before it's needed (#211168)",
+   "url": "https://github.com/pytorch/pytorch/releases/tag/trunk%2F13ad733645822ab20161fccf9f589d4e2851a994"
+  },
+  {
+   "date": "2026-12-26",
+   "score": 32,
+   "title": "Code Migration Benchmark: Evaluating AI Models' Autonomous Code Migration Performance",
+   "url": "https://arxiv.org/abs/2612.40054"
+  },
+  {
+   "date": "2026-12-26",
+   "score": 30,
+   "title": "Animating worlds",
+   "url": "https://openai.com/index/animating-worlds"
   }
  ],
  "version": 2
