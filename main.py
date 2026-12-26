@@ -7,6 +7,7 @@ Standard library only. Tested on Python 3.12.
     python main.py --dry-run   fetch and print, send nothing, save nothing
     python main.py --force     send again even if today's briefing already went out
     python main.py --weekly    also send the weekly review now
+    python main.py --status    print tracking and source-health summary, send nothing, save nothing
 The same modes can be chosen with the SCOUT_MODE environment variable.
 
 Layout: config, utilities, HTTP, state, discovery adapters, screening and ranking,
@@ -236,6 +237,7 @@ SWE_TERMS = re.compile(r"\b(software|sde|swe|developer|backend|back[- ]end|full[
 NON_TARGET_ROLE = re.compile(r"\b(hr|human resources|recruit\w*|talent|marketing|martech|sales|finance|"
                              r"accounting|legal|business development|content|graphic|ux|ui designer|"
                              r"customer|policy|communications|tax|procurement|tprm|compliance|audit|"
+                             r"campus ambassador|brand ambassador|"
                              r"asic|vlsi|hardware|mechanical|electrical|analog|silicon|physical design|"
                              r"mba|phd|ph\.d|postdoc\w*|senior|staff|principal|manager|director)\b", re.I)
 TECH_EVENT = re.compile(r"(hack|\bcod(e|ing)\b|program|develop|software|machine learning|\bml\b|\bai\b|"
@@ -258,12 +260,81 @@ SCAM = re.compile(r"(guaranteed (internship|placement|job)|training[- ]cum[- ]in
                   r"(per|a) day|(whatsapp|telegram) (us )?to apply|internship fee)", re.I)
 CLOSED = re.compile(r"(applications? (are |is )?(now )?closed|no longer accepting|registrations? "
                     r"(are |is )?closed|position has been filled|deadline for this job posting has passed)", re.I)
-INDIA = re.compile(r"\b(india|bengaluru|bangalore|hyderabad|pune|chennai|mumbai|gurgaon|gurugram|noida|"
-                   r"delhi|kolkata|ahmedabad|telangana|karnataka|warangal|in[- ](ka|ts|mh|tn))\b|, IND\b", re.I)
-REMOTE = re.compile(r"\b(remote|work from home|wfh|virtual|online|anywhere)\b", re.I)
-OTHER_REGION = re.compile(r"\b(usa?|u\.s\.?|united states|canada|uk|united kingdom|europe|emea|latam|"
-                          r"americas|germany|france|australia|japan|china|singapore|poland|brazil|"
-                          r"mexico|ireland|israel|netherlands|spain|africa)\b", re.I)
+INDIA = re.compile(
+    r"\b(india|indian|bengaluru|bangalore|hyderabad|pune|chennai|mumbai|gurgaon|gurugram|noida|"
+    r"delhi|new delhi|kolkata|ahmedabad|telangana|karnataka|warangal|tamil nadu|maharashtra|"
+    r"kerala|kochi|thiruvananthapuram|jaipur|indore|chandigarh|coimbatore|bhubaneswar|"
+    r"visakhapatnam|in[- ](ka|ts|mh|tn|dl|up|hr|gj|wb))\b|,\s*(IND|IN)\b", re.I)
+REMOTE = re.compile(r"\b(remote|work from home|wfh|virtual|online|anywhere|distributed)\b", re.I)
+REMOTE_WORLDWIDE = re.compile(
+    r"\b(worldwide|any country|all countries|international remote|"
+    r"anywhere in the world|open globally|open to all countries|globally remote|remote globally|"
+    r"remote\s*[-–(/]\s*(global|worldwide)|from anywhere|work from anywhere)\b", re.I)
+OTHER_REGION = re.compile(
+    r"\b(usa?|u\.s\.a?\.?|united states|canada|uk|united kingdom|england|scotland|wales|"
+    r"europe|eu|emea|latam|americas|germany|berlin|munich|france|paris|australia|sydney|melbourne|"
+    r"japan|tokyo|china|beijing|shanghai|singapore|poland|warsaw|krakow|brazil|sao paulo|"
+    r"mexico|ireland|dublin|israel|tel aviv|netherlands|amsterdam|spain|madrid|barcelona|"
+    r"africa|armenia|yerevan|georgia|tbilisi|ukraine|kyiv|romania|bucharest|serbia|belgrade|"
+    r"portugal|lisbon|italy|milan|rome|sweden|stockholm|norway|oslo|denmark|copenhagen|"
+    r"finland|helsinki|switzerland|zurich|geneva|austria|vienna|belgium|brussels|"
+    r"czech(ia)?|prague|hungary|budapest|taiwan|taipei|south korea|korea|seoul|"
+    r"vietnam|thailand|bangkok|malaysia|kuala lumpur|philippines|manila|indonesia|jakarta|"
+    r"new zealand|auckland|uae|dubai|abu dhabi|saudi arabia|egypt|cairo|nigeria|lagos|"
+    r"kenya|nairobi|south africa|argentina|buenos aires|colombia|bogota|chile|santiago|"
+    r"peru|lima|costa rica|turkey|istanbul|russia|moscow|pakistan|bangladesh|nepal|sri lanka)\b",
+    re.I)
+US_STATE_LOCATION = re.compile(
+    r",\s*(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|"
+    r"NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC|"
+    r"ON|BC|QC|AB)\b")
+COUNTRY_RESTRICTED_REMOTE = re.compile(
+    r"(?:remote\s*[-–(/]\s*(?:us|u\.s\.|usa|uk|eu|europe|canada|emea|latam|americas|germany|"
+    r"france|australia|singapore|armenia|yerevan|poland|ireland|spain|japan)\b|"
+    r"\b(?:us|u\.s\.|usa|uk|eu|europe|canada|americas|emea)\s+only\b|"
+    r"\b(?:authorized|eligible)\s+to\s+work\s+in\s+(?:the\s+)?(?:us|u\.s\.|united states|uk|"
+    r"united kingdom|canada|europe|eu|australia|singapore|germany|france|armenia)\b|"
+    r"\bmust\s+(?:be\s+)?(?:located|based|reside|residing)\s+in\s+(?:the\s+)?(?:us|u\.s\.|"
+    r"united states|uk|united kingdom|canada|europe|eu|australia|singapore|germany|france|armenia)\b)",
+    re.I)
+
+KIND_PATTERNS = [
+    ("Quiz", re.compile(r"\b(quiz|quizzes|trivia|mcq)\b", re.I)),
+    ("Coding test", re.compile(r"\b(coding (test|challenge|round|contest|assessment)|"
+                               r"debugging (test|challenge|round|contest|assessment)|"
+                               r"debug (test|challenge|round|contest)|bug (bash|hunt)|"
+                               r"programming (test|contest|challenge)|code[- ]?a[- ]?thon|"
+                               r"competitive programming|dsa (challenge|contest)|assessment)\b", re.I)),
+    ("Scholarship", re.compile(r"\b(scholarship|grant|bursary|tuition)\b", re.I)),
+    ("Mentorship", re.compile(r"\b(mentorship|mentor(ing)? program|gsoc|summer of code|"
+                              r"outreachy|lfx)\b", re.I)),
+    ("Student program", re.compile(r"\b(student (program|ambassador|fellowship|chapter|cohort)|"
+                                   r"campus ambassador|fellowship|bootcamp|externship)\b", re.I)),
+    ("Hackathon", re.compile(r"\b(hack(athon)?|ideathon|makeathon|buildathon|datathon)\b", re.I)),
+    ("Competition", re.compile(r"\b(competition|challenge|championship|olympiad|case study|"
+                               r"case competition|contest)\b", re.I)),
+    ("Internship", re.compile(r"\b(intern|interns|internship|co-?op|apprentice(ship)?|trainee)\b", re.I)),
+]
+
+AGE_RESTRICTED = re.compile(
+    r"\b(teens?|high[- ]school|school students?|middle[- ]school|k-?12|under[- ]18|"
+    r"ages?\s*1[0-7]|1[0-7][-–]year[- ]olds?|children|kids)\b", re.I)
+UNI_ALLOWED = re.compile(
+    r"\b(university|undergraduate|college students?|b\.?tech|bachelor'?s|18\+|all ages)\b", re.I)
+CREATIVE_NON_TECH = re.compile(
+    r"\b(film|movie|cinema|video editing|short film|poster|meme|photography|"
+    r"dance|singing|music video|poetry|essay|drawing|sketch|reels?)\b", re.I)
+TECH_BUILD_TERMS = re.compile(
+    r"\b(python|java|javascript|typescript|c\+\+|api|backend|software|github|"
+    r"algorithm|dataset|model training|fine[- ]?tun\w*|neural|llm|rag|deploy\w*|"
+    r"web app|mobile app|full[- ]?stack|coding|programming|scikit|pytorch|tensorflow)\b", re.I)
+
+ELIGIBILITY_CONFIDENCE_LABELS = {
+    "explicitly_eligible": "Explicitly eligible",
+    "partially_confirmed": "Partially confirmed",
+    "unknown": "Unknown",
+    "ineligible": "Ineligible",
+}
 
 # ===========================================================================
 # UTILITIES
@@ -447,7 +518,7 @@ class Blocked(Exception):
 
 
 def fetch(url: str, data: bytes | None = None, headers: dict | None = None,
-          attempts: int = HTTP_ATTEMPTS) -> str:
+          attempts: int = HTTP_ATTEMPTS, retry_429: bool = True) -> str:
     if not safe_url(url):
         raise ValueError("invalid URL")
     host = urllib.parse.urlsplit(url).netloc
@@ -474,6 +545,8 @@ def fetch(url: str, data: bytes | None = None, headers: dict | None = None,
                 except LookupError:
                     return raw.decode("utf-8", errors="replace")
         except urllib.error.HTTPError as error:
+            if error.code == 429 and not retry_429:
+                raise
             if error.code not in (429, 500, 502, 503, 504) or attempt == attempts:
                 raise
             retry_after = (error.headers or {}).get("Retry-After", "")
@@ -525,9 +598,10 @@ def check_robots(url: str) -> None:
     host = parts.netloc
     if host not in _robots_cache:
         try:
-            _robots_cache[host] = parse_robots(fetch(f"https://{host}/robots.txt"))
+            _robots_cache[host] = parse_robots(
+                fetch(f"https://{host}/robots.txt", attempts=1, retry_429=False))
         except urllib.error.HTTPError as error:
-            # No robots.txt (4xx) means no restriction; server errors mean wait.
+            # No robots.txt (4xx except 429) means no restriction; 429/5xx mean wait without retrying.
             _robots_cache[host] = [] if 400 <= error.code < 500 and error.code != 429 else None
         except Exception:
             _robots_cache[host] = None
@@ -671,13 +745,17 @@ class Opportunity:
     location: str = ""
     work_mode: str = "Not stated"
     eligibility: str = "Not confirmed"
+    eligibility_confidence: str = "unknown"  # explicitly_eligible | partially_confirmed | unknown | ineligible
+    needs_verification: bool = False         # undisclosed remote countries or possible age restriction
     compensation: str = "Not stated"
     fee: str = "Fee status not confirmed"
     opens: str = ""
     deadline: str = ""               # ISO date, only if explicitly stated
     deadline_at: str = ""            # ISO datetime, for same-day expiry
+    urgent: bool = False             # True if deadline is within 48 hours
     status: str = "Potentially open — needs verification"
     description: str = ""
+    tags: str = ""                   # platform theme tags kept separate from description
     score: int = 0
     reasons: list[str] = field(default_factory=list)
 
@@ -873,6 +951,22 @@ def amazon(org: str, cfg: dict) -> tuple[list[Opportunity], int]:
     return found, len(jobs)
 
 
+def classify_opportunity(title: str, description: str = "", default_kind: str = "Other") -> str:
+    """Classify an opportunity accurately instead of defaulting every Unstop event to Hackathon."""
+    t = str(title or "")
+    for kind, pattern in KIND_PATTERNS:
+        if pattern.search(t):
+            return kind
+    if default_kind in ("Internship", "Hackathon", "Competition", "Quiz", "Coding test",
+                        "Mentorship", "Student program", "Scholarship"):
+        return default_kind
+    d = str(description or "")[:1000]
+    for kind, pattern in KIND_PATTERNS:
+        if pattern.search(d):
+            return kind
+    return "Other"
+
+
 def unstop(kind: str) -> tuple[list[Opportunity], int]:
     url = ("https://unstop.com/api/public/opportunity/search-result?"
            f"opportunity={kind}&oppstatus=open&per_page=30&page=1")
@@ -885,21 +979,31 @@ def unstop(kind: str) -> tuple[list[Opportunity], int]:
                 link = "https://unstop.com/" + str(row["public_url"]).lstrip("/")
             regn = row.get("regnRequirements") or {}
             job = row.get("jobDetail") or {}
+            title = one_line(row.get("title"), 160)
+            desc = plain_text(row.get("details"))[:8000]
+            default_kind = {
+                "hackathons": "Hackathon",
+                "competitions": "Competition",
+                "internships": "Internship",
+            }.get(kind, "Other")
+            subtype = str(row.get("subtype") or row.get("type") or "")
+            classified = classify_opportunity(f"{title} {subtype}".strip(), desc, default_kind)
             item = Opportunity(
-                title=one_line(row.get("title"), 160),
+                title=title,
                 org=one_line((row.get("organisation") or {}).get("name"), 80) or "Organiser not stated",
                 url=link, source="Unstop", source_type="platform", source_url="https://unstop.com/",
-                kind={"hackathons": "Hackathon", "competitions": "Competition"}.get(kind, "Internship"),
-                description=plain_text(row.get("details"))[:8000],
+                kind=classified,
+                description=desc,
                 status="Potentially open — needs verification (platform listing)")
             eligible = [str(f.get("name", "")) for f in row.get("filters") or []
                         if isinstance(f, dict) and f.get("type") == "eligible"]
             if eligible:
                 item.eligibility = "Platform lists: " + one_line(", ".join(eligible), 140)
+            # Only treat isPaid=True as paid; isPaid=False is NOT proof of free participation.
             if row.get("isPaid") in (True, 1, "1"):
                 item.fee = "PAID"
-            elif row.get("isPaid") in (False, 0, "0"):
-                item.fee = "Unstop marks it free to register"
+            else:
+                item.fee = "Fee status not confirmed"
             places = job.get("locations") or []
             item.location = one_line(", ".join(map(str, places)), 100)
             if kind == "internships":
@@ -914,12 +1018,12 @@ def unstop(kind: str) -> tuple[list[Opportunity], int]:
                                          "(listed on Unstop; check the period)").replace("fa-rupee", "INR")
             else:
                 region = str(row.get("region", "")).lower()
-                item.work_mode = {"online": "Online", "offline": "In person",
+                item.work_mode = {"online": "Online", "offline": "On-site",
                                   "hybrid": "Hybrid"}.get(region, "Not stated")
                 address = row.get("address_with_country_logo") or {}
                 item.location = item.location or one_line(
                     f"{address.get('city') or ''} {address.get('state') or ''}", 80)
-                if not item.location and item.work_mode != "Online":
+                if not item.location and item.work_mode not in ("Online", "Remote"):
                     item.location = "India (Unstop listing)"
             item.opens = str(regn.get("start_regn_dt") or "")[:10]
             item.set_deadline(parse_moment(regn.get("end_regn_dt")))
@@ -940,13 +1044,15 @@ def devpost() -> tuple[list[Opportunity], int]:
             if row.get("invite_only"):
                 continue
             place = one_line((row.get("displayed_location") or {}).get("location"), 100)
-            themes = ", ".join(str(t.get("name", "")) for t in row.get("themes") or [])
+            themes = ", ".join(str(t.get("name", "")) for t in row.get("themes") or [] if t.get("name"))
             item = Opportunity(
                 title=one_line(row.get("title"), 160),
                 org=one_line(row.get("organization_name"), 80) or "Organiser not stated",
                 url=row.get("url", ""), source="Devpost", source_type="platform",
                 source_url="https://devpost.com/hackathons", kind="Hackathon", location=place,
-                work_mode="Online" if place.lower() == "online" else "In person", description=themes,
+                work_mode="Online" if place.lower() == "online" else "On-site",
+                description="",
+                tags=one_line(themes, 200),
                 status="Potentially open — needs verification (platform listing)")
             prize = one_line(row.get("prize_amount"))
             if re.search(r"[1-9]", prize):
@@ -975,7 +1081,7 @@ def devfolio() -> tuple[list[Opportunity], int]:
             source_url="https://devfolio.co/hackathons", kind="Hackathon",
             location="Online" if online else one_line(
                 ", ".join(str(x) for x in (row.get("city"), row.get("country")) if x), 100),
-            work_mode="Online" if online else "In person",
+            work_mode="Online" if online else "On-site",
             description=plain_text(row.get("desc") or row.get("tagline"))[:4000],
             status="Potentially open — needs verification (platform listing)")
         item.set_deadline(parse_moment(settings.get("reg_ends_at")))
@@ -1072,7 +1178,7 @@ def discover(monitor: Monitor, profile: dict, today: date) -> list[Opportunity]:
     found: list[Opportunity] = []
     if wanted.get("internships", True):
         for org, kind, cfg in COMPANY_BOARDS:
-            found += monitor.run(org, lambda: adapters[kind](org, cfg))
+            found += monitor.run(org, lambda org=org, kind=kind, cfg=cfg: adapters[kind](org, cfg))
             if kind in ("greenhouse", "lever", "ashby") and monitor.results[org][0] == "ok":
                 monitor.complete_boards.add(org)
         found += monitor.run("Unstop internships", lambda: unstop("internships"))
@@ -1144,6 +1250,97 @@ def money_statement(text: str) -> str:
     return f"{one_line(match.group(2), 70)} (stated in listing)" if match else ""
 
 
+def classify_remote_mode(item: Opportunity, text: str) -> tuple[str, bool]:
+    """Return (standardized work_mode, india_eligible).
+
+    Never treats 'Remote' as worldwide eligibility without explicit evidence.
+    Distinguishes:
+      - Worldwide remote
+      - Country-restricted remote
+      - Remote (eligible countries undisclosed)
+      - Hybrid
+      - On-site
+      - Online (events without country restriction)
+      - Not stated
+    """
+    where = item.location or ""
+    title_where = f"{where} {item.title}"
+    desc_head = (item.description or "")[:4000]
+    raw_mode = (item.work_mode or "Not stated").strip()
+    is_event = item.kind in ("Hackathon", "Competition", "Quiz", "Coding test")
+
+    is_hybrid = raw_mode.lower() == "hybrid" or bool(re.search(r"\bhybrid\b", title_where, re.I))
+    is_online = raw_mode.lower() == "online"
+    is_remote = raw_mode.lower() == "remote" or is_online or bool(REMOTE.search(title_where))
+    is_onsite = raw_mode.lower() in ("on-site", "onsite", "in person")
+
+    has_india_where = bool(INDIA.search(where))
+    has_other_where = bool(OTHER_REGION.search(where) or US_STATE_LOCATION.search(where))
+    has_restricted_text = bool(
+        COUNTRY_RESTRICTED_REMOTE.search(title_where)
+        or (COUNTRY_RESTRICTED_REMOTE.search(desc_head) and not re.search(
+            r"\b(india|worldwide|all countries|global(ly)?)\b", desc_head, re.I))
+    )
+    has_worldwide = bool(
+        REMOTE_WORLDWIDE.search(title_where)
+        or (is_remote and REMOTE_WORLDWIDE.search(desc_head))
+    )
+
+    if is_hybrid and not is_remote:
+        if has_india_where:
+            return "Hybrid", True
+        if where:
+            return "Hybrid", False
+        return "Hybrid", item.source_type != "company"
+
+    if is_remote:
+        # Explicit non-India country/region in location or restriction clause -> reject.
+        if (has_other_where or has_restricted_text) and not has_india_where:
+            return "Country-restricted remote", False
+        # Online events without non-India restriction stay "Online" (even when city is listed).
+        if is_event and is_online and not where.strip().lower().startswith("remote"):
+            if has_worldwide:
+                return "Worldwide remote", True
+            return "Online", True
+        # India explicitly included in a country-specific remote listing.
+        if has_india_where:
+            if has_worldwide and not has_other_where:
+                return "Worldwide remote", True
+            return "Country-restricted remote", True
+        # Explicit global / worldwide wording with no conflicting country restriction.
+        if has_worldwide:
+            return "Worldwide remote", True
+        return "Remote (eligible countries undisclosed)", True
+
+    if is_onsite or where:
+        if has_india_where:
+            return ("Hybrid" if is_hybrid else "On-site"), True
+        if has_other_where or where:
+            return ("Hybrid" if is_hybrid else "On-site"), False
+
+    return "Not stated", item.source_type != "company"
+
+
+def is_deadline_urgent(item: Opportunity, now: datetime) -> bool:
+    """True if the opportunity closes within 48 hours of `now` (and is not expired)."""
+    if not item.deadline and not item.deadline_at:
+        return False
+    try:
+        if item.deadline_at:
+            moment = datetime.fromisoformat(item.deadline_at)
+            if moment.tzinfo is None:
+                moment = moment.replace(tzinfo=IST)
+            else:
+                moment = moment.astimezone(IST)
+        else:
+            moment = datetime.fromisoformat(item.deadline).replace(
+                hour=23, minute=59, second=0, microsecond=0, tzinfo=IST)
+        seconds = (moment - now).total_seconds()
+        return 0 <= seconds <= 48 * 3600
+    except (ValueError, TypeError):
+        return False
+
+
 def screen(item: Opportunity, profile: dict, now: datetime) -> Opportunity | None:
     """Return the item with verified details filled in, or None to reject it."""
     today, grad = now.date(), profile["graduation_year"]
@@ -1151,15 +1348,23 @@ def screen(item: Opportunity, profile: dict, now: datetime) -> Opportunity | Non
     if not item.url or not item.title or not item.key:
         return None
     text = f"{item.title}\n{item.description}"
+
+    # Deadline & expiry (IST-aware). Never invent missing deadlines.
     if item.deadline:
         if date.fromisoformat(item.deadline) < today:
             return None
-        if item.deadline_at and datetime.fromisoformat(item.deadline_at) < now:
-            return None
+        if item.deadline_at:
+            dl_at = datetime.fromisoformat(item.deadline_at)
+            if dl_at.tzinfo is None:
+                dl_at = dl_at.replace(tzinfo=IST)
+            else:
+                dl_at = dl_at.astimezone(IST)
+            if dl_at < now:
+                return None
     if CLOSED.search(text) or SCAM.search(text) or item.fee == "PAID":
         return None
 
-    # Fees: any unnegated fee wording rejects the listing.
+    # Fees: any unnegated fee wording rejects the listing. Unknown stays unconfirmed.
     for match in FEE_SENTENCE.finditer(text):
         if not NEGATION.search(match.group(0)):
             return None
@@ -1172,16 +1377,27 @@ def screen(item: Opportunity, profile: dict, now: datetime) -> Opportunity | Non
             return None
         item.set_deadline(moment)
 
+    item.urgent = is_deadline_urgent(item, now)
+
     # Old cohorts, e.g. "Summer 2025 Intern".
     years = [int(y) for y in re.findall(r"\b20\d{2}\b", item.title)]
     if years and (max(years) < today.year or (
             re.search(rf"summer\s*{today.year}", item.title, re.I) and today.month >= 8)):
         return None
 
-    # Eligibility: reject only explicit conflicts; never claim the user qualifies.
+    # Place and work mode (strict: never assume Remote == worldwide).
+    classified_mode, india_ok = classify_remote_mode(item, text)
+    item.work_mode = classified_mode
+    if item.source_type != "lead" and not india_ok:
+        item.eligibility_confidence = "ineligible"
+        return None
+
+    # Eligibility: reject explicit conflicts; assign structured confidence.
     if ADVANCED_ONLY.search(text) or FINAL_YEAR_ONLY.search(text):
+        item.eligibility_confidence = "ineligible"
         return None
     batch_note = ""
+    year_confirmed = False
     for match in BATCH_SENTENCE.finditer(text):
         batches = [int(y) for y in re.findall(r"\b20[2-4]\d\b", match.group(0))]
         if not batches:
@@ -1191,47 +1407,71 @@ def screen(item: Opportunity, profile: dict, now: datetime) -> Opportunity | Non
         fits = (grad in batches or (open_ended and min(batches) <= grad)
                 or (span and min(batches) <= grad <= max(batches)))
         if not fits:
+            item.eligibility_confidence = "ineligible"
             return None
         batch_note = f"Listing mentions your batch: “{one_line(match.group(0), 120)}”"
+        year_confirmed = True
         break
+
+    undergrad_hint = False
     if batch_note:
         item.eligibility = batch_note
     elif (match := EARLY_YEAR.search(text)):
         start = max(match.start() - 50, 0)
         item.eligibility = f"Mentions early years: “{one_line(text[start:match.end() + 60], 130)}”"
+        year_confirmed = True
     elif item.eligibility == "Not confirmed" and (match := ELIGIBILITY_SENTENCE.search(item.description)):
         item.eligibility = f"Not confirmed. Listing says: “{one_line(match.group(0), 130)}”"
-    if item.eligibility.startswith("Platform lists:") and not re.search(
-            r"engineer|undergrad|everyone|all\b|college|b\.?tech|student", item.eligibility, re.I):
-        return None
+        undergrad_hint = bool(re.search(r"bachelor|b\.?tech|undergrad", match.group(0), re.I))
 
-    # Place and work mode.
-    where = item.location
-    if item.work_mode == "Not stated":
-        if REMOTE.search(f"{where} {item.title}"):
-            item.work_mode = "Remote"
-        elif re.search(r"\bhybrid\b", f"{where} {item.title}", re.I):
-            item.work_mode = "Hybrid"
-    remote = item.work_mode in ("Remote", "Online")
-    if item.source_type != "lead":
-        if remote:
-            if OTHER_REGION.search(where) and not INDIA.search(where):
-                return None
-        elif where:
-            if not INDIA.search(where):
-                return None
-        elif item.source_type == "company":
+    platform_all = False
+    if item.eligibility.startswith("Platform lists:"):
+        if not re.search(r"engineer|undergrad|everyone|all\b|college|b\.?tech|student", item.eligibility, re.I):
+            item.eligibility_confidence = "ineligible"
             return None
+        if re.search(r"\b(all|everyone)\b", item.eligibility, re.I):
+            platform_all = True
+            item.eligibility += " (not proof of Indian 1st/2nd-year eligibility — verify)"
+        else:
+            undergrad_hint = bool(re.search(r"engineer|undergrad|b\.?tech|student|college", item.eligibility, re.I))
 
-    # Relevance.
-    event = item.kind in ("Hackathon", "Competition")
-    if item.kind == "Internship" and item.source_type == "platform":
+    geo_confirmed = bool(
+        INDIA.search(item.location)
+        or item.work_mode == "Worldwide remote"
+        or (item.work_mode == "Country-restricted remote" and india_ok)
+    )
+    if item.source_type == "lead":
+        item.eligibility_confidence = "unknown"
+    elif geo_confirmed and year_confirmed:
+        item.eligibility_confidence = "explicitly_eligible"
+    elif geo_confirmed or year_confirmed or undergrad_hint or platform_all:
+        item.eligibility_confidence = "partially_confirmed"
+    else:
+        item.eligibility_confidence = "unknown"
+
+    # Possible age restriction (e.g., Teens in AI, high-school programmes).
+    age_flag = bool(
+        AGE_RESTRICTED.search(f"{item.title} {item.description[:2000]}")
+        and not UNI_ALLOWED.search(f"{item.title} {item.description[:2000]}")
+    )
+    if age_flag:
+        note = "Possible age restriction — verify if university students are eligible"
+        item.eligibility = note if item.eligibility == "Not confirmed" else f"{item.eligibility}; {note}"
+        item.eligibility_confidence = "unknown"
+        item.needs_verification = True
+
+    if item.work_mode == "Remote (eligible countries undisclosed)":
+        item.needs_verification = True
+
+    # Relevance (keep generic Devpost/platform tags out of AI scoring).
+    event = item.kind in ("Hackathon", "Competition", "Quiz", "Coding test")
+    if item.kind in ("Internship", "Student program") and item.source_type == "platform":
         if NON_TARGET_ROLE.search(item.title) or not TECH_ROLE.search(item.title):
             return None
     if event and not TECH_EVENT.search(f"{item.title} {item.description[:1500]}"):
         return None
 
-    # Money.
+    # Money: never invent stipends; prize pools do not inflate relevance.
     if item.compensation == "Not stated" and not event:
         item.compensation = money_statement(text) or "Not stated"
         if item.compensation == "Not stated" and re.search(r"\bunpaid\b", text, re.I):
@@ -1245,6 +1485,8 @@ def screen(item: Opportunity, profile: dict, now: datetime) -> Opportunity | Non
     if item.source_type == "company" and opened and (today - opened.date()).days > 120:
         item.status = "Potentially open — needs verification (posted over 120 days ago)"
 
+    # Ranking: prioritize relevance, Indian/worldwide access, 1st/2nd-year fit,
+    # verification confidence, category value, and deadline urgency.
     score, reasons = 0, []
 
     def add(points: int, reason: str = "") -> None:
@@ -1253,31 +1495,117 @@ def screen(item: Opportunity, profile: dict, now: datetime) -> Opportunity | Non
         if reason:
             reasons.append(reason)
 
-    add(20 if event else 35 if item.source_type == "lead" else 30)
-    if AI_TERMS.search(item.title) or (event and AI_TERMS.search(item.description)):
-        add(20, "AI/ML or data focus")
+    # 1. Source reliability base
+    if item.source_type == "company":
+        add(28, "employer's own job board")
+    elif item.source_type == "lead":
+        add(18, "unverified news lead")
+    elif item.kind in ("Internship", "Mentorship", "Student program", "Scholarship"):
+        add(20)
+    elif item.kind in ("Hackathon", "Competition", "Coding test"):
+        add(14)
+    else:
+        add(8)
+
+    # 2. Domain relevance (AI/ML, Data Science, SWE/Backend) — NEVER from generic tags
+    desc_head = item.description[:2500]
+    has_tech_build = bool(TECH_BUILD_TERMS.search(desc_head))
+    creative_only = bool(event and CREATIVE_NON_TECH.search(item.title) and not has_tech_build)
+    if creative_only:
+        add(-16, "creative/non-engineering theme; verify technical depth")
+    elif AI_TERMS.search(item.title):
+        add(22, "AI/ML or data focus")
     elif SWE_TERMS.search(item.title):
-        add(14, "software development focus")
+        add(18, "software/backend focus")
+    elif event and has_tech_build and AI_TERMS.search(desc_head):
+        add(18, "AI/ML engineering requirements in description")
+    elif event and has_tech_build:
+        add(12, "technical build requirements in description")
+    elif not event and AI_TERMS.search(item.description[:1500]):
+        add(10, "AI/ML mentioned in listing")
+    elif not event and SWE_TERMS.search(item.description[:1500]):
+        add(6, "software engineering in listing")
+
     matched = [i for i in profile["interests"] if len(i) > 3 and i in text.lower()]
-    add(min(len(matched) * 3, 12), f"matches {', '.join(matched[:2])}" if matched else "")
-    if re.search(r"hyderabad|telangana|warangal", where, re.I):
-        add(15, "in Telangana")
-    elif INDIA.search(where):
+    add(min(len(matched) * 2, 10), f"matches {', '.join(matched[:2])}" if matched else "")
+
+    # 3. Geographic & remote accessibility
+    if re.search(r"hyderabad|telangana|warangal", item.location, re.I):
+        add(16, "in Telangana")
+    elif INDIA.search(item.location) and item.work_mode in ("On-site", "Hybrid"):
         add(12, "in India")
-    if remote:
-        add(18, item.work_mode.lower())
-    if "mentions" in item.eligibility:
-        add(25, "listing mentions your year or batch")
+
+    if item.work_mode == "Worldwide remote":
+        add(16, "worldwide remote")
+    elif item.work_mode == "Country-restricted remote" and india_ok:
+        add(14, "remote (India eligible)")
+    elif item.work_mode == "Remote (eligible countries undisclosed)":
+        add(0, "remote (countries undisclosed — verify eligibility)")
+    elif item.work_mode == "Online":
+        add(8, "online")
+
+    # 4. Eligibility confidence & early-year friendliness (case-insensitive bug fixed)
+    if age_flag:
+        add(-14, "possible age restriction — verify")
+    elif item.eligibility_confidence == "explicitly_eligible":
+        add(16, "explicitly eligible")
+    elif item.eligibility_confidence == "partially_confirmed":
+        add(6, "partially confirmed eligibility")
+    if year_confirmed and not age_flag:
+        add(12, "mentions your year or batch")
+
+    # 5. Category value (genuine learning/career value over trivia/quizzes)
+    category_bonus = {
+        "Internship": 8,
+        "Mentorship": 10,
+        "Student program": 8,
+        "Scholarship": 8,
+        "Hackathon": 4,
+        "Coding test": 6,
+        "Competition": 2,
+        "Quiz": -4,
+        "Other": -4,
+    }.get(item.kind, 0)
+    if category_bonus:
+        add(category_bonus)
+
+    # 6. Compensation (stipend counts modestly; prize pools do NOT inflate score)
     if item.compensation.startswith("Unpaid"):
         add(-20)
-    elif item.compensation != "Not stated":
-        add(10, "prize listed" if event else "pay stated")
-    if item.source_type == "company":
-        add(12, "employer's own job board")
-    if item.deadline:
-        add(5)
+    elif item.compensation != "Not stated" and not item.compensation.startswith("Prize pool"):
+        add(6, "stipend stated")
+
+    # 7. Deadline urgency
+    if item.urgent:
+        add(6, "urgent deadline (≤48h)")
+    elif item.deadline:
+        add(3)
+
     item.score, item.reasons = score, reasons
+    if item.source_type == "lead":
+        return item if score >= 25 else None
+    if item.needs_verification:
+        return item if score >= 28 else None
     return item if score >= MIN_SCORE else None
+
+
+def deduplicate(items: list[Opportunity]) -> list[Opportunity]:
+    """Deduplicate by canonical URL and fingerprint, keeping the strongest entry."""
+    best_by_key: dict[str, Opportunity] = {}
+    best_by_fp: dict[str, str] = {}
+    confidence_rank = {"explicitly_eligible": 3, "partially_confirmed": 2, "unknown": 1, "ineligible": 0}
+    for item in sorted(
+        items,
+        key=lambda i: (-i.score, -confidence_rank.get(i.eligibility_confidence, 0), i.deadline or "9999", i.title),
+    ):
+        if item.key in best_by_key:
+            continue
+        if item.fingerprint and item.fingerprint in best_by_fp:
+            continue
+        best_by_key[item.key] = item
+        if item.fingerprint:
+            best_by_fp[item.fingerprint] = item.key
+    return list(best_by_key.values())
 
 
 def is_known(item: Opportunity, state: dict, fingerprints: set[str]) -> bool:
@@ -1286,17 +1614,48 @@ def is_known(item: Opportunity, state: dict, fingerprints: set[str]) -> bool:
             or any(v in legacy for v in (item.url, item.key, sha(item.url), sha(item.key))))
 
 
-def refresh_tracked(state: dict, screened: list[Opportunity], monitor: Monitor, today: date) -> None:
-    """Keep tracked entries current: extensions, closures and last-seen dates."""
+def refresh_tracked(state: dict, screened: list[Opportunity], monitor: Monitor,
+                    today: date) -> list[dict]:
+    """Keep tracked entries current and report material updates (deadline changes, closures, reopenings)."""
     live = {i.key: i for i in screened}
+    updates: list[dict] = []
     for key, record in state["items"].items():
         if key in live:
             item = live[key]
+            was_closed = bool(record.get("closed"))
+            old_deadline = record.get("deadline") or ""
             record.update(last_seen=today.isoformat(), status=item.status, closed=False)
+            if was_closed and not record.get("legacy"):
+                updates.append({
+                    "key": key, "change": "reopened",
+                    "title": record.get("title", item.title), "org": record.get("org", item.org),
+                    "url": record.get("url", item.url),
+                    "detail": "Listing appeared again on the employer board",
+                })
             if item.deadline:
+                if (old_deadline and old_deadline != item.deadline
+                        and not record.get("legacy")
+                        and record.get("update_deadline_notified") != item.deadline):
+                    updates.append({
+                        "key": key, "change": "deadline_changed",
+                        "title": record.get("title", item.title), "org": record.get("org", item.org),
+                        "url": record.get("url", item.url),
+                        "detail": f"Deadline changed: {nice_date(old_deadline)} → {nice_date(item.deadline)}",
+                        "new_deadline": item.deadline,
+                    })
                 record.update(deadline=item.deadline, deadline_at=item.deadline_at, legacy=False)
         elif record.get("source") in monitor.complete_boards:
-            record["closed"] = True
+            if not record.get("closed") and not record.get("legacy"):
+                record["closed"] = True
+                updates.append({
+                    "key": key, "change": "closed",
+                    "title": record.get("title", "Opportunity"), "org": record.get("org", ""),
+                    "url": record.get("url", ""),
+                    "detail": "No longer listed on employer board (may have closed)",
+                })
+            else:
+                record["closed"] = True
+    return updates
 
 
 def select(screened: list[Opportunity], state: dict, limit: int) -> tuple[list, list]:
@@ -1306,7 +1665,10 @@ def select(screened: list[Opportunity], state: dict, limit: int) -> tuple[list, 
     leads: list[Opportunity] = []
     per_source: dict[str, int] = {}
     events = 0
-    for item in sorted(screened, key=lambda i: (-i.score, i.deadline or "9999", i.title)):
+    for item in sorted(
+        screened,
+        key=lambda i: (1 if i.needs_verification else 0, -i.score, 0 if i.urgent else 1, i.deadline or "9999", i.title),
+    ):
         if is_known(item, state, fingerprints):
             continue
         if item.source_type == "lead":
@@ -1314,7 +1676,7 @@ def select(screened: list[Opportunity], state: dict, limit: int) -> tuple[list, 
                 leads.append(item)
                 fingerprints.add(item.fingerprint)
             continue
-        event = item.kind in ("Hackathon", "Competition")
+        event = item.kind in ("Hackathon", "Competition", "Quiz", "Coding test")
         if len(chosen) >= limit or per_source.get(item.source, 0) >= MAX_PER_SOURCE\
                 or (event and events >= MAX_EVENTS):
             continue          # not marked as seen, so it can appear another day
@@ -1329,8 +1691,10 @@ def select(screened: list[Opportunity], state: dict, limit: int) -> tuple[list, 
 def record_item(state: dict, item: Opportunity, today: date) -> None:
     state["items"][item.key] = {
         "title": item.title, "org": item.org, "url": item.url, "source": item.source,
-        "type": item.source_type, "kind": item.kind, "deadline": item.deadline or None,
-        "deadline_at": item.deadline_at, "status": item.status, "fingerprint": item.fingerprint,
+        "type": item.source_type, "kind": item.kind, "work_mode": item.work_mode,
+        "eligibility_confidence": item.eligibility_confidence,
+        "deadline": item.deadline or None, "deadline_at": item.deadline_at,
+        "status": item.status, "fingerprint": item.fingerprint,
         "first_seen": today.isoformat(), "last_seen": today.isoformat(), "reminders": {},
     }
 
@@ -1487,15 +1851,18 @@ def nice_date(value: str) -> str:
 
 def opportunity_block(number: int, item: Opportunity) -> str:
     deadline = nice_date(item.deadline) if item.deadline else "Deadline unknown"
+    if item.urgent and item.deadline:
+        deadline = f"🚨 URGENT (≤48h) — {deadline}"
     why = ", ".join(item.reasons[:4]) or "matches your target roles"
     source = "" if item.source == item.org else f" · via {item.source}"
+    conf = ELIGIBILITY_CONFIDENCE_LABELS.get(item.eligibility_confidence, "Unknown")
     return "\n".join([
         f"<b>{number}. {esc(item.title)}</b>",
         f"🏢 {esc(item.org)} · {esc(item.kind)}{esc(source)}",
         f"✨ Why: {esc(why)}",
         f"📍 {esc(item.location or 'Location not stated')} · {esc(item.work_mode)}",
         f"💰 {esc(item.compensation)}",
-        f"🎓 Eligibility: {esc(item.eligibility)}",
+        f"🎓 Eligibility ({esc(conf)}): {esc(item.eligibility)}",
         f"⏳ Deadline: {esc(deadline)}",
         f"💳 Fee: {esc(item.fee)}",
         f"🔎 {esc(item.status)}",
@@ -1525,14 +1892,22 @@ def status_text(monitor: Monitor) -> str:
 
 def daily_blocks(chosen: list[Opportunity], leads: list[Opportunity], tech: list[dict],
                  reminders: list[tuple[str, str, int]], monitor: Monitor, state: dict,
-                 now: datetime) -> list[Block]:
+                 now: datetime, updates: list[dict] | None = None) -> list[Block]:
     today = now.date()
+    primary = [i for i in chosen if not i.needs_verification]
+    verify_first = [i for i in chosen if i.needs_verification]
     blocks = [Block(f"🚀 <b>AI OPPORTUNITY SCOUT</b>\n{esc(now.strftime('%A, %d %B %Y'))} (IST)")]
-    blocks.append(Block("<b>A. NEW OPPORTUNITIES</b>" if chosen else
-                        "<b>A. NEW OPPORTUNITIES</b>\nNo new relevant opportunities passed the checks today."))
-    for number, item in enumerate(chosen, 1):
+    blocks.append(Block("<b>A. NEW OPPORTUNITIES</b>" if primary else
+                        "<b>A. NEW OPPORTUNITIES</b>\nNo new verified-eligibility opportunities passed today."))
+    for number, item in enumerate(primary, 1):
         blocks.append(Block(opportunity_block(number, item),
                             lambda item=item: record_item(state, item, today)))
+    if verify_first:
+        blocks.append(Block(
+            "<b>Eligibility needs verification</b> (undisclosed remote countries or possible age restriction)"))
+        for number, item in enumerate(verify_first, 1):
+            blocks.append(Block(opportunity_block(number, item),
+                                lambda item=item: record_item(state, item, today)))
     if leads:
         blocks.append(Block("<b>Unverified news leads</b> (find the official page before applying)"))
         for item in leads:
@@ -1561,6 +1936,19 @@ def daily_blocks(chosen: list[Opportunity], leads: list[Opportunity], tech: list
                 f"⏰ <b>{esc(left)}</b>: {esc(record.get('title', 'Opportunity'))}\n"
                 f"{esc(record.get('org', ''))} · {esc(nice_date(record.get('deadline')))}\n"
                 f"🔗 {link(record.get('url', ''), 'Open listing and recheck the date')}", sent))
+    if updates:
+        blocks.append(Block("<b>E. MATERIAL UPDATES</b>"))
+        for upd in updates[:10]:
+            def on_upd(upd=upd):
+                rec = state["items"].get(upd["key"])
+                if rec and upd.get("change") == "deadline_changed" and upd.get("new_deadline"):
+                    rec["update_deadline_notified"] = upd["new_deadline"]
+            blocks.append(Block(
+                f"🔄 <b>{esc(upd['title'])}</b> ({esc(upd.get('org', ''))})\n"
+                f"{esc(upd['detail'])}\n"
+                f"🔗 {link(upd.get('url', ''), 'Check listing')}",
+                on_upd,
+            ))
     blocks.append(Block(status_text(monitor)))
     return blocks
 
@@ -1700,10 +2088,60 @@ def weekly_due(state: dict, now: datetime) -> bool:
     return last < sunday.isoformat()
 
 
-def run(mode: str) -> int:
+def status_report(state: dict, now: datetime) -> str:
+    today = now.date()
+    items = list(state.get("items", {}).values())
+    active = [r for r in items if not r.get("closed")]
+    closed = [r for r in items if r.get("closed")]
+    due_48h = []
+    due_7d = []
+    for r in active:
+        dl = r.get("deadline")
+        if not dl:
+            continue
+        try:
+            days = (date.fromisoformat(dl) - today).days
+            if 0 <= days <= 2:
+                due_48h.append(r)
+            if 0 <= days <= 7:
+                due_7d.append(r)
+        except ValueError:
+            continue
+    health = state.get("health", {})
+    ok = sum(1 for h in health.values() if h.get("fails", 0) == 0)
+    failing = [(n, h) for n, h in sorted(health.items()) if h.get("fails", 0) > 0]
+    runs = state.get("runs", {})
+    lines = [
+        f"AI Opportunity Scout — Status ({today.isoformat()} IST)",
+        f"Runs: first={runs.get('first_run', 'never')} | last_daily={runs.get('last_daily', 'never')} "
+        f"| last_scheduled_daily={runs.get('last_scheduled_daily', 'never')} | last_weekly={runs.get('last_weekly', 'never')}",
+        f"Tracked items: {len(items)} total ({len(active)} active, {len(closed)} closed), "
+        f"legacy_seen={len(state.get('legacy_seen', []))}",
+        f"Deadlines: {len(due_48h)} within 48h, {len(due_7d)} within 7d",
+        f"Tech seen: {len(state.get('seen_tech', {}))} | Tech log (recent): {len(state.get('tech_log', []))}",
+        f"Watched programmes: {len(state.get('programmes', {}))}",
+        f"Source health: {ok}/{len(health)} ok, {len(failing)} failing/blocked",
+    ]
+    for name, h in failing[:15]:
+        lines.append(f"  - {name}: fails={h.get('fails', 0)} ({h.get('detail', '')})")
+    return "\n".join(lines)
+
+
+def run(mode: str, trigger: str = "manual") -> int:
     dry_run = mode == "dry-run"
+    is_scheduled = trigger == "schedule"
     now = now_ist()
     today = now.date()
+
+    if mode == "status":
+        try:
+            state = load_state()
+        except StateError as error:
+            log(f"[FATAL] {error}")
+            return 1
+        print(status_report(state, now))
+        return 0
+
     if not dry_run and not (os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
                             and os.getenv("TELEGRAM_CHAT_ID", "").strip()):
         log("[FATAL] TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is missing.")
@@ -1716,7 +2154,8 @@ def run(mode: str) -> int:
             send_telegram(f"⚠️ Opportunity Scout stopped: {esc(error)}")
         return 1
 
-    daily_done = state["runs"].get("last_daily") == today.isoformat()
+    scheduled_done = state["runs"].get("last_scheduled_daily") == today.isoformat()
+    daily_done = scheduled_done if is_scheduled else state["runs"].get("last_daily") == today.isoformat()
     weekly_wanted = mode == "weekly"
     if daily_done and mode == "normal" and not weekly_due(state, now):
         log("[INFO] Today's briefing was already sent. Nothing to do.")
@@ -1733,24 +2172,40 @@ def run(mode: str) -> int:
                 screened.append(kept)
         except (ValueError, TypeError, AttributeError) as error:
             log(f"[WARN] Skipped a malformed listing from {item.source}: {error_label(error)}")
-    log(f"[INFO] {len(raw)} candidates, {len(screened)} passed screening.")
+    deduped = deduplicate(screened)
+    log(f"[INFO] RAW={len(raw)} | SCREENED={len(screened)} | DEDUPLICATED={len(deduped)}")
 
-    refresh_tracked(state, screened, monitor, today)
+    updates = refresh_tracked(state, deduped, monitor, today)
     send_daily = not daily_done or mode in ("force", "dry-run")
     if send_daily:
         check_programmes(monitor, state, today)
-        chosen, leads = select(screened, state, profile["max_opportunities"])
+        chosen, leads = select(deduped, state, profile["max_opportunities"])
         tech = technology(monitor, state, profile["max_tech"], today)
         update_health(state, monitor, today)
         reminders = due_reminders(state, now)
-        deliver(daily_blocks(chosen, leads, tech, reminders, monitor, state, now), state, dry_run)
-        state["runs"]["last_daily"] = today.isoformat()
+        has_content = bool(chosen or leads or tech or reminders or updates)
+        any_source_ok = any(s == "ok" for s, _ in monitor.results.values())
+        if not has_content and any_source_ok and mode == "normal":
+            log("[INFO] Nothing new to report today; skipping empty Telegram briefing.")
+        else:
+            deliver(
+                daily_blocks(chosen, leads, tech, reminders, monitor, state, now, updates=updates),
+                state, dry_run,
+            )
+        if not dry_run:
+            if is_scheduled:
+                state["runs"]["last_scheduled_daily"] = today.isoformat()
+                state["runs"]["last_daily"] = today.isoformat()
+            elif mode == "normal":
+                # Manual normal runs record last_daily for visibility without suppressing scheduled runs.
+                state["runs"]["last_daily"] = today.isoformat()
         log(f"[INFO] Daily briefing: {len(chosen)} opportunities, {len(leads)} leads, "
-            f"{len(tech)} tech updates, {len(reminders)} reminders.")
+            f"{len(tech)} tech updates, {len(reminders)} reminders, {len(updates)} material updates.")
 
     if profile["weekly"] and (weekly_wanted or weekly_due(state, now)):
         deliver(weekly_blocks(state, monitor, now), state, dry_run)
-        state["runs"]["last_weekly"] = today.isoformat()
+        if not dry_run:
+            state["runs"]["last_weekly"] = today.isoformat()
 
     for name, (status, detail) in monitor.results.items():
         log(f"  {status:8} {name}: {detail}")
@@ -1762,13 +2217,15 @@ def run(mode: str) -> int:
 
 
 def main(argv: list[str]) -> int:
-    modes = {"--dry-run": "dry-run", "--force": "force", "--weekly": "weekly"}
+    modes = {"--dry-run": "dry-run", "--force": "force", "--weekly": "weekly", "--status": "status"}
     mode = next((modes[a] for a in argv if a in modes),
                 os.getenv("SCOUT_MODE", "normal").strip().lower() or "normal")
-    if mode not in ("normal", "dry-run", "force", "weekly"):
+    if mode not in ("normal", "dry-run", "force", "weekly", "status"):
         mode = "normal"
+    trigger = "schedule" if "--scheduled" in argv else (
+        os.getenv("SCOUT_TRIGGER", "manual").strip().lower() or "manual")
     try:
-        return run(mode)
+        return run(mode, trigger=trigger)
     except Exception as error:
         log(f"[FATAL] {type(error).__name__}: {error}")
         return 1

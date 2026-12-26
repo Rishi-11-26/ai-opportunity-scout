@@ -2,16 +2,58 @@
 name: AI Opportunity Scout
 
 on:
+  pull_request:
+    branches:
+      - main
   schedule:
-    - cron: "30 2 * * *"
+    # 08:05 AM IST (primary run)
+    - cron: "35 2 * * *"
+    # 09:05 AM IST (recovery run if primary failed or did not finish)
+    - cron: "35 3 * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Execution mode"
+        required: false
+        default: "normal"
+        type: choice
+        options:
+          - normal
+          - force
+          - weekly
+          - dry-run
+          - status
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  scout:
+  test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+  scout:
+    needs: test
+    if: ${{ github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: ai-opportunity-scout
+      cancel-in-progress: false
 
     steps:
       - name: Checkout repository
@@ -23,15 +65,30 @@ jobs:
           python-version: "3.12"
 
       - name: Run Opportunity Scout
+        id: scout
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SCOUT_MODE: ${{ inputs.mode || 'normal' }}
+          SCOUT_TRIGGER: ${{ github.event_name }}
         run: python main.py
 
       - name: Save duplicate tracking
+        if: ${{ !cancelled() && (steps.scout.outcome == 'success' || steps.scout.outcome == 'failure') && inputs.mode != 'dry-run' && inputs.mode != 'status' }}
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add seen.json
-          git diff --cached --quiet || git commit -m "Update scout history"
-          git push
+          if git diff --cached --quiet; then
+            echo "No changes to seen.json."
+            exit 0
+          fi
+          git commit -m "Update scout history"
+          branch="${GITHUB_REF_NAME}"
+          if ! git pull --rebase "origin" "${branch}"; then
+            echo "::error::Failed to rebase seen.json onto origin/${branch}; aborting rebase."
+            git rebase --abort || true
+            exit 1
+          fi
+          git push "origin" "HEAD:${branch}"
