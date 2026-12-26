@@ -830,6 +830,31 @@ class TestEligibilityAndFeeFalsePositives(unittest.TestCase):
     def test_1d_reject_only_2027_and_2028_graduates(self):
         self._assert_reject("Only 2027 and 2028 graduates.")
 
+    # TASK 1e: Negated fee fallback -> CHECK; whole-sentence batch years
+    def test_1e_show_hiring_2027_graduates_and_graduating_2029(self):
+        self._assert_show("Hiring 2027 graduates and students graduating in 2029.")
+
+    def test_1e_check_registration_fee_no(self):
+        self._assert_check("Registration fee: No.", "Registration fee: No")
+
+    def test_1e_check_students_dont_have_to_pay_reg_fee(self):
+        self._assert_check(
+            "Students don't have to pay any registration fee.",
+            "Students don't have to pay any registration fee",
+        )
+
+    def test_1e_check_not_required_to_pay_reg_fee(self):
+        self._assert_check(
+            "You are not required to pay a registration fee.",
+            "You are not required to pay a registration fee",
+        )
+
+    def test_1e_check_no_participant_will_be_charged_reg_fee(self):
+        self._assert_check(
+            "No participant will be charged a registration fee.",
+            "No participant will be charged a registration fee",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

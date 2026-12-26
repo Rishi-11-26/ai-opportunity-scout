@@ -285,6 +285,7 @@ FEE_CONDITIONAL = re.compile(
     r"\b(?:others?|non[- ]members?)\s+(?:pay|must\s+pay|are\s+charged)\b|"
     r"\bfor\s+others\b", re.I)
 FEE_AMOUNT_NONZERO = re.compile(r"(?:₹|rs\.?|inr|\$|usd|eur|€|£)\s*[1-9][\d,]*", re.I)
+FEE_NEG_WORD = re.compile(r"\b(?:no|not|never|free|without|zero|nil|\w+n't)\b", re.I)
 CLAUSE_SPLIT = re.compile(r",|\s+\b(?:but|however|although|whereas|while)\b\s+", re.I)
 PREFERRED_CLAUSE = re.compile(
     r"\b(preferred|preferable|nice to have|good to have|bonus|optional|desired|desirable|"
@@ -1505,6 +1506,10 @@ def check_fees(text: str) -> tuple[str, bool, str]:
                     else:
                         saw_negated = True
                 else:
+                    if FEE_NEG_WORD.search(clause) and not FEE_AMOUNT_NONZERO.search(sentence):
+                        if not check_sentence:
+                            check_sentence = sentence
+                        continue
                     return "reject", saw_negated, sentence
     if check_sentence:
         return "check", False, check_sentence
@@ -1673,11 +1678,7 @@ def screen(item: Opportunity, profile: dict, now: datetime) -> Opportunity | Non
     batch_check = ""
     year_confirmed = False
     for sentence in split_sentences(text):
-        direct_matches = list(BATCH_YEAR_DIRECT.finditer(sentence))
-        if direct_matches:
-            batches = [y for m in direct_matches for y in extract_batch_years(m.group(0))]
-            span_text = " ".join(m.group(0) for m in direct_matches)
-        elif BATCH_CUE.search(sentence):
+        if BATCH_YEAR_DIRECT.search(sentence) or BATCH_CUE.search(sentence):
             batches = extract_batch_years(sentence)
             span_text = sentence
         else:
