@@ -598,6 +598,9 @@ class TestEligibilityAndFeeFalsePositives(unittest.TestCase):
         self.assertEqual(result.eligibility_confidence, "unknown", f"Expected unknown confidence for: {description!r}")
         self.assertIn(expected_snippet, result.eligibility, f"Expected source sentence in eligibility for: {description!r}")
 
+    def _assert_not_reject(self, description: str):
+        self.assertIsNotNone(self._screen(description), f"Expected NOT REJECT for: {description!r}")
+
     # Study year calculation
     def test_study_year_calculation(self):
         self.assertEqual(scout.current_study_year(2029, datetime(2026, 12, 26, tzinfo=scout.IST).date()), 2)
@@ -633,7 +636,7 @@ class TestEligibilityAndFeeFalsePositives(unittest.TestCase):
 
     # YEAR OF STUDY
     def test_y1_reject_only_3rd_year(self):
-        self._assert_reject("Only 3rd year students can apply.")
+        self._assert_check("Only 3rd year students can apply.", "Only 3rd year students can apply")
 
     def test_y2_check_open_to_prefinal_year(self):
         self._assert_check("Open to pre-final year students.", "Open to pre-final year students")
@@ -649,7 +652,10 @@ class TestEligibilityAndFeeFalsePositives(unittest.TestCase):
 
     # DEGREE
     def test_d1_reject_masters_or_phd(self):
-        self._assert_reject("Must be enrolled in a Master's or PhD programme.")
+        self._assert_check(
+            "Must be enrolled in a Master's or PhD programme.",
+            "Must be enrolled in a Master's or PhD programme",
+        )
 
     def test_d2_show_bachelors_or_masters(self):
         self._assert_show("Open to students pursuing a Bachelor's or Master's degree.")
@@ -666,7 +672,10 @@ class TestEligibilityAndFeeFalsePositives(unittest.TestCase):
 
     # EXPERIENCE
     def test_e1_reject_requires_2_plus_years(self):
-        self._assert_reject("Requires 2+ years of professional experience.")
+        self._assert_check(
+            "Requires 2+ years of professional experience.",
+            "Requires 2+ years of professional experience",
+        )
 
     def test_e2_show_team_brings_20_plus_years(self):
         self._assert_show("Our team brings 20+ years of experience to mentor you.")
@@ -709,7 +718,7 @@ class TestEligibilityAndFeeFalsePositives(unittest.TestCase):
         self._assert_show("We are seeking interns to work with our MBA and product teams.")
 
     def test_1b_reject_phd_students_only(self):
-        self._assert_reject("PhD students only.")
+        self._assert_check("PhD students only.", "PhD students only")
 
     def test_1b_show_final_round_later_this_year(self):
         self._assert_show("Only shortlisted candidates move to the final round later this year.")
@@ -721,16 +730,25 @@ class TestEligibilityAndFeeFalsePositives(unittest.TestCase):
         self._assert_check("Eligibility: 3rd year students.", "Eligibility: 3rd year students")
 
     def test_1b_reject_2027_batch_prior_internship_preferred(self):
-        self._assert_reject("Open only to the 2027 batch, prior internship preferred.")
+        self._assert_check(
+            "Open only to the 2027 batch, prior internship preferred.",
+            "Open only to the 2027 batch, prior internship preferred",
+        )
 
     def test_1b_reject_minimum_2_years_experience(self):
-        self._assert_reject("Minimum 2 years experience required.")
+        self._assert_check("Minimum 2 years experience required.", "Minimum 2 years experience required")
 
     def test_1b_reject_2_plus_years_experience_in_python(self):
-        self._assert_reject("2+ years experience in Python is required.")
+        self._assert_check(
+            "2+ years experience in Python is required.",
+            "2+ years experience in Python is required",
+        )
 
     def test_1b_reject_requires_3_years_aws_plus(self):
-        self._assert_reject("Requires 3 years of experience, AWS is a plus.")
+        self._assert_check(
+            "Requires 3 years of experience, AWS is a plus.",
+            "Requires 3 years of experience, AWS is a plus",
+        )
 
     def test_1b_show_do_not_need_2_years_experience(self):
         self._assert_show("You do not need 2 years of experience to apply.")
@@ -739,10 +757,13 @@ class TestEligibilityAndFeeFalsePositives(unittest.TestCase):
         self._assert_show("This role requires no experience; our founders have 10 years of experience.")
 
     def test_1b_reject_only_first_year_students(self):
-        self._assert_reject("Only first-year students may apply.")
+        self._assert_check("Only first-year students may apply.", "Only first-year students may apply")
 
     def test_1b_reject_exclusively_final_year_students(self):
-        self._assert_reject("This is exclusively for final year students.")
+        self._assert_check(
+            "This is exclusively for final year students.",
+            "This is exclusively for final year students",
+        )
 
     def test_1b_show_hackathon_india_2027_recent_graduates(self):
         self._assert_show(
@@ -768,6 +789,46 @@ class TestEligibilityAndFeeFalsePositives(unittest.TestCase):
 
     def test_1c_show_open_to_2029_graduates(self):
         self._assert_show("Open to 2029 graduates.")
+
+    # TASK 1d: New policy (comma lists, free for all, CHECK instead of REJECT on new detectors)
+    def test_1d_show_2nd_comma_3rd_year_only(self):
+        self._assert_show("For 2nd, 3rd year students only.")
+
+    def test_1d_show_only_2nd_3rd_and_4th_year(self):
+        self._assert_show("Only 2nd, 3rd and 4th year students can apply.")
+
+    def test_1d_show_open_to_2nd_3rd_and_4th_year(self):
+        self._assert_show("Open to 2nd, 3rd and 4th year students.")
+
+    def test_1d_show_graduating_2028_2029_or_2030(self):
+        self._assert_show("Graduating in 2028, 2029 or 2030.")
+
+    def test_1d_show_batch_2027_2028_and_2029(self):
+        self._assert_show("Batch: 2027, 2028 and 2029.")
+
+    def test_1d_show_open_to_2029_2030_graduates(self):
+        self._assert_show("Open to 2029, 2030 graduates.")
+
+    def test_1d_show_free_for_all_students(self):
+        self._assert_show("Registration fee: free for all students.")
+
+    def test_1d_not_reject_pursuing_projects_with_phd_researchers(self):
+        self._assert_not_reject("You will be pursuing projects with our PhD researchers.")
+
+    def test_1d_not_reject_first_year_students_can_apply_only_online(self):
+        self._assert_not_reject("This is the first year students can apply only online.")
+
+    def test_1d_check_experience_required_3_plus_years(self):
+        self._assert_check("Experience required: 3+ years.", "Experience required: 3+ years")
+
+    def test_1d_check_master_of_technology_students_only(self):
+        self._assert_check("Master of Technology students only.", "Master of Technology students only")
+
+    def test_1d_check_only_4th_year_students_may_apply(self):
+        self._assert_check("Only 4th year students may apply.", "Only 4th year students may apply")
+
+    def test_1d_reject_only_2027_and_2028_graduates(self):
+        self._assert_reject("Only 2027 and 2028 graduates.")
 
 
 if __name__ == "__main__":

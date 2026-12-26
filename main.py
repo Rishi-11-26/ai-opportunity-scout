@@ -242,6 +242,8 @@ NON_TARGET_ROLE = re.compile(r"\b(hr|human resources|recruit\w*|talent|marketing
                              r"mba|phd|ph\.d|postdoc\w*|senior|staff|principal|manager|director)\b", re.I)
 TECH_EVENT = re.compile(r"(hack|\bcod(e|ing)\b|program|develop|software|machine learning|\bml\b|\bai\b|"
                         r"data|cloud|web|app\b|open.?source|tech|robot|cyber|algorithm)", re.I)
+ADVANCED_ONLY = re.compile(r"(currently (pursuing|enrolled in)|must be pursuing|pursuing)\s+(an?\s+)?"
+                           r"(ph\.?d|mba|master'?s|m\.?tech)\b(?![^.]{0,60}(bachelor|b\.?tech|undergrad))", re.I)
 FINAL_YEAR_ONLY = re.compile(r"\b(only (pre-?)?final[- ]year|(pre-?)?final[- ]year students only|"
                              r"final year students of)\b", re.I)
 EARLY_YEAR = re.compile(r"\b(first|1st|second|2nd|sophomore)[- ](and \w+[- ])?year\b|\ball years\b|"
@@ -274,6 +276,10 @@ FEE_NEG_AFTER = re.compile(
     r"^[\s:*_–-]*(?:is|are)?[\s:*_–-]*(?:nil|none|zero|waived|free|n/?a|"
     r"(?:₹|rs\.?|inr|\$|usd|eur|€|£)?\s*0(?:\.00)?(?![\d])|"
     r"not\s+(?:required|applicable|charged|needed|mandatory|necessary|collected|levied|payable))\b", re.I)
+FEE_FREE_UNIVERSAL = re.compile(
+    r"\b(?:free|waived|exempt|nil|none|zero)\s+(?:for|to)\s+"
+    r"(?:all(?:\s+(?:students?|participants?|applicants?|candidates?|people|members?|users?|entrants?))?|"
+    r"everyone|everybody)\b", re.I)
 FEE_CONDITIONAL = re.compile(
     r"\b(?:free|waived|exempt|nil|none|zero)\s+(?:for|to|if|only\s+(?:for|to|if)|except)\b|"
     r"\b(?:others?|non[- ]members?)\s+(?:pay|must\s+pay|are\s+charged)\b|"
@@ -288,6 +294,7 @@ UNDERGRAD_DEGREE = re.compile(
     r"any\s+degree|all\s+degrees)\b", re.I)
 ADV_DEGREE = re.compile(
     r"\b(?:ph\.?\s?d|doctorate|doctoral|postdoc\w*|mba|master's|"
+    r"master\s+of\s+(?:technology|science|engineering|computer\s+applications|business\s+administration|arts)|"
     r"masters(?:\s+(?:degree|students?|program\w*|graduates?|candidates?|in\b))|"
     r"m\.?\s?tech|m\.s\.?|m\.?\s?sc\.?|mca|postgrad\w*|pg\s+students?)\b", re.I)
 DEGREE_REQ_CONTEXT = re.compile(
@@ -316,10 +323,12 @@ STUDENT_YEAR_CONTEXT = re.compile(
     r"studying\s+in|enrolled\s+in|pursuing)\b", re.I)
 PROGRAM_AGE_PHRASE = re.compile(r"\bin\s+(?:its|our|their|the\s+company'?s)\s+\d+(?:st|nd|rd|th)\s+year\b", re.I)
 PREFINAL_YEAR_RE = re.compile(r"\bpre[- ]?final[- ]year\b", re.I)
-YEAR_EXCLUSIVE = re.compile(r"\b(?:only|exclusively|strictly)\b", re.I)
 EXP_MENTION = re.compile(
     r"(?:(\d{1,2})\s*(?:[-–]|to)\s*)?(\d{1,2})\s*(\+)?\s*years?"
     r"(?:\s+of)?(?:\s+[a-z/&-]+){0,3}\s+experience\b", re.I)
+EXP_LABEL_MENTION = re.compile(
+    r"\b(?:minimum\s+)?experience(?:\s+required)?\s*[:\-–]\s*"
+    r"(?:(\d{1,2})\s*(?:[-–]|to)\s*)?(\d{1,2})\s*(\+)?\s*years?\b", re.I)
 EXP_REQUIRED = re.compile(
     r"\b(?:require[sd]?|minimum|at\s+least|must\s+(?:have|possess)|need[sd]?|mandatory|"
     r"prerequisite|with\s+\d+\+?\s*years?)\b", re.I)
@@ -1478,6 +1487,9 @@ def check_fees(text: str) -> tuple[str, bool, str]:
     for sentence in _split_fee_sentences(text):
         if not FEE_TERM.search(sentence):
             continue
+        if FEE_FREE_UNIVERSAL.search(sentence) and not FEE_AMOUNT_NONZERO.search(sentence):
+            saw_negated = True
+            continue
         if FEE_CONDITIONAL.search(sentence):
             if not check_sentence:
                 check_sentence = sentence
@@ -1532,40 +1544,25 @@ def _extract_study_years(clause: str) -> set[int]:
     return years
 
 
-def check_year_of_study(text: str, study_year: int) -> tuple[str, str]:
-    """Return (action, source_sentence) where action is 'ok', 'reject', or 'check'."""
-    check_sentence = ""
+def check_year_of_study(text: str, study_year: int) -> str:
+    """Return source sentence to CHECK (never REJECT) if year-of-study looks excluded or ambiguous."""
     for sentence in split_sentences(text):
         if PROGRAM_AGE_PHRASE.search(sentence):
             continue
         if not STUDENT_YEAR_CONTEXT.search(sentence):
             continue
-        for clause in split_clauses(sentence):
-            if PREFERRED_CLAUSE.search(clause):
-                continue
-            is_only = bool(YEAR_EXCLUSIVE.search(clause))
-            if FINAL_YEAR_ONLY.search(clause):
-                if study_year < 4:
-                    return "reject", sentence
-                continue
-            has_prefinal = bool(PREFINAL_YEAR_RE.search(clause))
-            years = _extract_study_years(clause)
-            if has_prefinal and not years:
-                if is_only:
-                    return "reject", sentence
-                if not check_sentence:
-                    check_sentence = sentence
-                continue
-            if not years:
-                continue
-            if study_year not in years:
-                if is_only:
-                    return "reject", sentence
-                if not check_sentence:
-                    check_sentence = sentence
-    if check_sentence:
-        return "check", check_sentence
-    return "ok", ""
+        if PREFERRED_CLAUSE.search(sentence):
+            continue
+        # Scan the whole sentence so comma-separated lists like "2nd, 3rd and 4th year" stay intact.
+        years = _extract_study_years(sentence)
+        has_prefinal = bool(PREFINAL_YEAR_RE.search(sentence))
+        if has_prefinal and not years:
+            return sentence
+        if not years:
+            continue
+        if study_year not in years:
+            return sentence
+    return ""
 
 
 def extract_batch_years(sentence: str) -> list[int]:
@@ -1580,7 +1577,7 @@ def extract_batch_years(sentence: str) -> list[int]:
 
 
 def check_experience(text: str) -> str:
-    """Return the offending sentence if candidate is clearly required to have 2+ years experience, else ''."""
+    """Return source sentence to CHECK (never REJECT) if candidate seems to need 2+ years experience."""
     for sentence in split_sentences(text):
         for clause in split_clauses(sentence):
             if PREFERRED_CLAUSE.search(clause):
@@ -1593,6 +1590,10 @@ def check_experience(text: str) -> str:
                     continue
                 if not EXP_REQUIRED.search(clause):
                     continue
+                min_years = int(m.group(1)) if m.group(1) else int(m.group(2))
+                if min_years >= 2:
+                    return sentence
+            for m in EXP_LABEL_MENTION.finditer(clause):
                 min_years = int(m.group(1)) if m.group(1) else int(m.group(2))
                 if min_years >= 2:
                     return sentence
@@ -1653,53 +1654,51 @@ def screen(item: Opportunity, profile: dict, now: datetime) -> Opportunity | Non
         item.eligibility_confidence = "ineligible"
         return None
 
-    # Eligibility: degree, year of study, experience, and batch checks.
-    degree_reject = check_degree(text)
-    if degree_reject:
-        log_reject("degree", item.title, degree_reject)
-        item.eligibility_confidence = "ineligible"
-        return None
-    year_action, year_sentence = check_year_of_study(text, study_year)
-    if year_action == "reject":
-        log_reject("year_of_study", item.title, year_sentence)
-        item.eligibility_confidence = "ineligible"
-        return None
-    exp_reject = check_experience(text)
-    if exp_reject:
-        log_reject("experience", item.title, exp_reject)
+    # Eligibility: exact main ADVANCED_ONLY / FINAL_YEAR_ONLY rules may REJECT.
+    if ADVANCED_ONLY.search(text) or FINAL_YEAR_ONLY.search(text):
+        rule = "degree" if ADVANCED_ONLY.search(text) else "year_of_study"
+        match_obj = ADVANCED_ONLY.search(text) or FINAL_YEAR_ONLY.search(text)
+        log_reject(rule, item.title, match_obj.group(0))
         item.eligibility_confidence = "ineligible"
         return None
 
+    # New degree, year-of-study, and experience detectors return CHECK (never REJECT).
+    degree_check = check_degree(text)
+    year_check = check_year_of_study(text, study_year)
+    exp_check = check_experience(text)
+
+    # Batch check: scan whole sentence so comma-separated lists keep all years together.
+    # If the sentence contains "preferred" or similar wording, CHECK instead of REJECT.
     batch_note = ""
+    batch_check = ""
     year_confirmed = False
     for sentence in split_sentences(text):
-        for clause in split_clauses(sentence):
-            if PREFERRED_CLAUSE.search(clause):
+        direct_matches = list(BATCH_YEAR_DIRECT.finditer(sentence))
+        if direct_matches:
+            batches = [y for m in direct_matches for y in extract_batch_years(m.group(0))]
+            span_text = " ".join(m.group(0) for m in direct_matches)
+        elif BATCH_CUE.search(sentence):
+            batches = extract_batch_years(sentence)
+            span_text = sentence
+        else:
+            continue
+        if not batches:
+            continue
+        open_ended = re.search(r"or later|onwards|and beyond|or after", sentence, re.I)
+        span = re.search(r"between|\bto\b|[-–]", span_text) and len(batches) >= 2
+        fits = (grad in batches or (open_ended and min(batches) <= grad)
+                or (span and min(batches) <= grad <= max(batches)))
+        if not fits:
+            if PREFERRED_CLAUSE.search(sentence):
+                if not batch_check:
+                    batch_check = sentence
                 continue
-            direct_matches = list(BATCH_YEAR_DIRECT.finditer(clause))
-            if direct_matches:
-                batches = [y for m in direct_matches for y in extract_batch_years(m.group(0))]
-                span_text = " ".join(m.group(0) for m in direct_matches)
-            elif BATCH_CUE.search(clause):
-                batches = extract_batch_years(clause)
-                span_text = clause
-            else:
-                continue
-            if not batches:
-                continue
-            open_ended = re.search(r"or later|onwards|and beyond|or after", clause, re.I)
-            span = re.search(r"between|\bto\b|[-–]", span_text) and len(batches) >= 2
-            fits = (grad in batches or (open_ended and min(batches) <= grad)
-                    or (span and min(batches) <= grad <= max(batches)))
-            if not fits:
-                log_reject("batch", item.title, sentence)
-                item.eligibility_confidence = "ineligible"
-                return None
-            batch_note = f"Listing mentions your batch: “{one_line(sentence, 120)}”"
-            year_confirmed = True
-            break
-        if batch_note:
-            break
+            log_reject("batch", item.title, sentence)
+            item.eligibility_confidence = "ineligible"
+            return None
+        batch_note = f"Listing mentions your batch: “{one_line(sentence, 120)}”"
+        year_confirmed = True
+        break
 
     undergrad_hint = False
     if batch_note:
@@ -1742,8 +1741,23 @@ def screen(item: Opportunity, profile: dict, now: datetime) -> Opportunity | Non
         item.eligibility_confidence = "unknown"
         item.needs_verification = True
 
-    if year_action == "check":
-        mark_check(item, year_sentence, "Ambiguous year-of-study requirement — verify")
+    if degree_check:
+        mark_check(item, degree_check, "Degree requirement — verify")
+        item.eligibility_confidence = "unknown"
+        item.needs_verification = True
+
+    if year_check:
+        mark_check(item, year_check, "Year-of-study requirement — verify")
+        item.eligibility_confidence = "unknown"
+        item.needs_verification = True
+
+    if exp_check:
+        mark_check(item, exp_check, "Experience requirement — verify")
+        item.eligibility_confidence = "unknown"
+        item.needs_verification = True
+
+    if batch_check:
+        mark_check(item, batch_check, "Batch wording with preference — verify")
         item.eligibility_confidence = "unknown"
         item.needs_verification = True
 
