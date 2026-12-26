@@ -3,11 +3,30 @@ name: AI Opportunity Scout
 
 on:
   schedule:
-    - cron: "30 2 * * *"
+    # 08:05 AM IST (primary run)
+    - cron: "35 2 * * *"
+    # 09:05 AM IST (recovery run if primary failed or did not finish)
+    - cron: "35 3 * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Execution mode"
+        required: false
+        default: "normal"
+        type: choice
+        options:
+          - normal
+          - force
+          - weekly
+          - dry-run
+          - status
 
 permissions:
   contents: write
+
+concurrency:
+  group: ai-opportunity-scout
+  cancel-in-progress: false
 
 jobs:
   scout:
@@ -26,12 +45,16 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SCOUT_MODE: ${{ inputs.mode || 'normal' }}
+          SCOUT_TRIGGER: ${{ github.event_name }}
         run: python main.py
 
       - name: Save duplicate tracking
+        if: ${{ !cancelled() && inputs.mode != 'dry-run' && inputs.mode != 'status' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add seen.json
           git diff --cached --quiet || git commit -m "Update scout history"
+          git pull --rebase --autostash origin main || true
           git push
