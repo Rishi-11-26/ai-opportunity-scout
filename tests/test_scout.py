@@ -468,6 +468,8 @@ class TestMaterialUpdatesStateAndWorkflow(unittest.TestCase):
 
     def test_workflow_has_both_ist_schedules_and_concurrency(self):
         wf = (ROOT / ".github" / "workflows" / "scout.yml").read_text(encoding="utf-8")
+        self.assertIn("pull_request:", wf)
+        self.assertIn("github.event_name != 'pull_request'", wf)
         self.assertIn('cron: "35 2 * * *"', wf)
         self.assertIn('cron: "35 3 * * *"', wf)
         self.assertIn("concurrency:", wf)
@@ -475,6 +477,9 @@ class TestMaterialUpdatesStateAndWorkflow(unittest.TestCase):
         self.assertIn("python -m unittest discover -s tests -v", wf)
         self.assertNotIn("git pull --rebase --autostash origin main || true", wf)
         self.assertNotIn("|| true\n", wf.split("git pull", 1)[1].split("\n", 1)[0] + "\n")
+        test_job = wf.split("  test:", 1)[1].split("  scout:", 1)[0]
+        self.assertNotIn("TELEGRAM_BOT_TOKEN", test_job)
+        self.assertNotIn("TELEGRAM_CHAT_ID", test_job)
 
 
 class TestFinalCorrectionPass(unittest.TestCase):

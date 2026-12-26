@@ -2,6 +2,9 @@
 name: AI Opportunity Scout
 
 on:
+  pull_request:
+    branches:
+      - main
   schedule:
     # 08:05 AM IST (primary run)
     - cron: "35 2 * * *"
@@ -22,15 +25,13 @@ on:
           - status
 
 permissions:
-  contents: write
-
-concurrency:
-  group: ai-opportunity-scout
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  scout:
+  test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout repository
@@ -43,6 +44,25 @@ jobs:
 
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+
+  scout:
+    needs: test
+    if: ${{ github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: ai-opportunity-scout
+      cancel-in-progress: false
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
       - name: Run Opportunity Scout
         id: scout
