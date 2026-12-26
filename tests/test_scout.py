@@ -472,6 +472,9 @@ class TestMaterialUpdatesStateAndWorkflow(unittest.TestCase):
         self.assertIn('cron: "35 3 * * *"', wf)
         self.assertIn("concurrency:", wf)
         self.assertIn("SCOUT_TRIGGER", wf)
+        self.assertIn("python -m unittest discover -s tests -v", wf)
+        self.assertNotIn("git pull --rebase --autostash origin main || true", wf)
+        self.assertNotIn("|| true\n", wf.split("git pull", 1)[1].split("\n", 1)[0] + "\n")
 
 
 class TestFinalCorrectionPass(unittest.TestCase):
