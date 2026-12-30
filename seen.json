@@ -3,222 +3,223 @@
   "AICTE Internship Portal page": {
    "detail": "11 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Adobe": {
    "detail": "HTTP 429",
-   "fails": 5
+   "fails": 6
   },
   "Adobe (university)": {
    "detail": "HTTP 429",
-   "fails": 5
+   "fails": 6
   },
   "Amazon": {
    "detail": "50 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Anthropic": {
-   "detail": "737 listings",
+   "detail": "735 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Code for GovTech page": {
    "detail": "no readable dates (page needs JavaScript or has none)",
-   "fails": 5
+   "fails": 6
   },
   "Devfolio": {
    "detail": "20 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Devpost": {
    "detail": "18 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "FastAPI release": {
    "detail": "10 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Freshworks": {
    "detail": "43 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "GitHub Blog": {
    "detail": "10 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "GitHub new repositories": {
    "detail": "10 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Google DeepMind": {
    "detail": "100 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Google News leads": {
-   "detail": "45 listings",
+   "detail": "42 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Google Research": {
    "detail": "100 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Google Summer of Code page": {
    "detail": "15 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Groww": {
    "detail": "8 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Hugging Face": {
    "detail": "100 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Infosys InStep page": {
    "detail": "HTTP 403",
-   "fails": 5
+   "fails": 6
   },
   "Inside Java": {
    "detail": "10 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Intel": {
    "detail": "robots.txt could not be checked",
-   "fails": 5
+   "fails": 6
   },
   "LFX Mentorship page": {
    "detail": "1 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "MLH Fellowship page": {
    "detail": "1 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Mastercard": {
    "detail": "robots.txt could not be checked",
-   "fails": 5
+   "fails": 6
   },
   "Meesho": {
-   "detail": "62 listings",
+   "detail": "61 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "NVIDIA": {
-   "detail": "robots.txt could not be checked",
-   "fails": 5
+   "detail": "35 listings",
+   "fails": 0,
+   "last_ok": "2026-12-30"
   },
   "NVIDIA Developer": {
    "detail": "100 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "OpenAI": {
    "detail": "1492 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Outreachy page": {
    "detail": "10 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Paytm": {
    "detail": "187 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "PhonePe": {
    "detail": "HTTP 404",
-   "fails": 5
+   "fails": 6
   },
   "Postman": {
    "detail": "HTTP 404",
-   "fails": 5
+   "fails": 6
   },
   "PyTorch release": {
    "detail": "10 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Python Insider": {
    "detail": "50 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Salesforce": {
-   "detail": "32 listings",
+   "detail": "34 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Spring": {
    "detail": "4 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Transformers release": {
    "detail": "10 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Unstop competitions": {
    "detail": "30 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Unstop hackathons": {
    "detail": "30 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Unstop internships": {
    "detail": "30 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "Visa": {
    "detail": "0 listings returned",
-   "fails": 5
+   "fails": 6
   },
   "Walmart Global Tech": {
-   "detail": "37 listings",
-   "fails": 0,
+   "detail": "robots.txt could not be checked",
+   "fails": 1,
    "last_ok": "2026-12-29"
   },
   "arXiv cs.AI": {
    "detail": "unreadable response",
-   "fails": 3,
+   "fails": 4,
    "last_ok": "2026-12-26"
   },
   "arXiv cs.LG": {
    "detail": "unreadable response",
-   "fails": 3,
+   "fails": 4,
    "last_ok": "2026-12-26"
   },
   "scikit-learn release": {
    "detail": "10 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   },
   "vLLM release": {
    "detail": "10 listings",
    "fails": 0,
-   "last_ok": "2026-12-29"
+   "last_ok": "2026-12-30"
   }
  },
  "items": {
@@ -301,7 +302,7 @@
    "fingerprint": "devfolioorganiser|makeathon90|patialaindia|20270105",
    "first_seen": "2026-12-28",
    "kind": "Hackathon",
-   "last_seen": "2026-12-29",
+   "last_seen": "2026-12-30",
    "legacy": false,
    "org": "Devfolio organiser",
    "reminders": {},
@@ -352,7 +353,7 @@
    "fingerprint": "newsreport|alpicaiappliedresearchinternship2027agentreadinessresearchopportunity5monthinternshipglobalsouthopportunities||",
    "first_seen": "2026-12-27",
    "kind": "Lead",
-   "last_seen": "2026-12-29",
+   "last_seen": "2026-12-30",
    "org": "News report",
    "reminders": {},
    "source": "Google News",
@@ -370,10 +371,11 @@
    "fingerprint": "devfolioorganiser|techacks50|rajpuraindia|20261231",
    "first_seen": "2026-12-28",
    "kind": "Hackathon",
-   "last_seen": "2026-12-29",
+   "last_seen": "2026-12-30",
    "legacy": false,
    "org": "Devfolio organiser",
    "reminders": {
+    "1d": "2026-12-30",
     "3d": "2026-12-29"
    },
    "source": "Devfolio",
@@ -381,6 +383,23 @@
    "title": "Techacks 5.0",
    "type": "platform",
    "url": "https://techacks05.devfolio.co/",
+   "work_mode": "On-site"
+  },
+  "https://unstop.com/competitions/due-diligence-mergers-acquisition-perplexd-2027-symbiosis-school-of-economics-perplexd-2027-symbiosis-schoo-1883277": {
+   "deadline": "2027-01-13",
+   "deadline_at": "2027-01-14T00:00:00+05:30",
+   "eligibility_confidence": "explicitly_eligible",
+   "fingerprint": "symbiosisschoolofeconomics|duediligencemergersacquisition|perplexd2027|symbiosisschoolofeconomics|punemaharashtra|20270113",
+   "first_seen": "2026-12-30",
+   "kind": "Competition",
+   "last_seen": "2026-12-30",
+   "org": "Symbiosis School Of Economics",
+   "reminders": {},
+   "source": "Unstop",
+   "status": "Potentially open — needs verification (platform listing)",
+   "title": "Due Diligence - Mergers & Acquisition | PERPLEXD 2027 | Symbiosis School of Economics",
+   "type": "platform",
+   "url": "https://unstop.com/competitions/due-diligence-mergers-acquisition-perplexd-2027-symbiosis-school-of-economics-perplexd-2027-symbiosis-schoo-1883277",
    "work_mode": "On-site"
   },
   "https://unstop.com/hackathons/bengaluru-hacks-2027-dotrepo-corp-1891199": {
@@ -422,20 +441,41 @@
    "work_mode": "On-site"
   },
   "https://unstop.com/hackathons/code-club-online-assessment-fy-mkssss-cummins-college-of-engineering-for-women-ccoew-pune-1899725": {
+   "closed": false,
    "deadline": "2026-12-30",
    "deadline_at": "2026-12-30T20:00:00+05:30",
    "eligibility_confidence": "partially_confirmed",
    "fingerprint": "mksssscumminscollegeofengineeringforwomenccoewpune|codeclubonlineassessmentfy||20261230",
    "first_seen": "2026-12-29",
    "kind": "Coding test",
-   "last_seen": "2026-12-29",
+   "last_seen": "2026-12-30",
+   "legacy": false,
    "org": "MKSSS's Cummins College of Engineering for Women (CCOEW), Pune",
-   "reminders": {},
+   "reminders": {
+    "1d": "2026-12-30"
+   },
    "source": "Unstop",
    "status": "Potentially open — needs verification (platform listing)",
    "title": "Code Club Online Assessment (FY)",
    "type": "platform",
    "url": "https://unstop.com/hackathons/code-club-online-assessment-fy-mkssss-cummins-college-of-engineering-for-women-ccoew-pune-1899725",
+   "work_mode": "Online"
+  },
+  "https://unstop.com/hackathons/code-club-online-assessment-sy-and-ty-mkssss-cummins-college-of-engineering-for-women-ccoew-pune-1901536": {
+   "deadline": "2026-12-30",
+   "deadline_at": "2026-12-30T20:00:00+05:30",
+   "eligibility_confidence": "partially_confirmed",
+   "fingerprint": "mksssscumminscollegeofengineeringforwomenccoewpune|codeclubonlineassessmentsyandty||20261230",
+   "first_seen": "2026-12-30",
+   "kind": "Coding test",
+   "last_seen": "2026-12-30",
+   "org": "MKSSS's Cummins College of Engineering for Women (CCOEW), Pune",
+   "reminders": {},
+   "source": "Unstop",
+   "status": "Potentially open — needs verification (platform listing)",
+   "title": "Code Club Online Assessment (SY and TY)",
+   "type": "platform",
+   "url": "https://unstop.com/hackathons/code-club-online-assessment-sy-and-ty-mkssss-cummins-college-of-engineering-for-women-ccoew-pune-1901536",
    "work_mode": "Online"
   },
   "https://unstop.com/hackathons/codestorm-x-ai-cybersecurity-open-innovation-hackathon-rankup-1889876": {
@@ -465,10 +505,11 @@
    "fingerprint": "velloreinstituteoftechnologychennaicampus|espresso100daydsachallenge||20261231",
    "first_seen": "2026-12-28",
    "kind": "Coding test",
-   "last_seen": "2026-12-29",
+   "last_seen": "2026-12-30",
    "legacy": false,
    "org": "Vellore Institute of Technology, Chennai Campus",
    "reminders": {
+    "1d": "2026-12-30",
     "3d": "2026-12-29"
    },
    "source": "Unstop",
@@ -498,13 +539,15 @@
    "work_mode": "Hybrid"
   },
   "https://unstop.com/hackathons/ignition-online-project-competition-january-2027-onewho-1899726": {
+   "closed": false,
    "deadline": "2027-01-20",
    "deadline_at": "2027-01-20T23:00:00+05:30",
    "eligibility_confidence": "explicitly_eligible",
    "fingerprint": "onewho|ignitiononlineprojectcompetitionjanuary2027||20270120",
    "first_seen": "2026-12-29",
    "kind": "Competition",
-   "last_seen": "2026-12-29",
+   "last_seen": "2026-12-30",
+   "legacy": false,
    "org": "ONEWHO",
    "reminders": {},
    "source": "Unstop",
@@ -515,13 +558,15 @@
    "work_mode": "Worldwide remote"
   },
   "https://unstop.com/hackathons/speed-demon-ii-golden-gate-grand-prix-hackathon-raptors-1842258": {
+   "closed": false,
    "deadline": "2027-01-30",
    "deadline_at": "2027-01-30T20:30:00+05:30",
    "eligibility_confidence": "partially_confirmed",
    "fingerprint": "hackathonraptors|speeddemoniigoldengategrandprix||20270130",
    "first_seen": "2026-12-29",
    "kind": "Hackathon",
-   "last_seen": "2026-12-29",
+   "last_seen": "2026-12-30",
+   "legacy": false,
    "org": "Hackathon Raptors",
    "reminders": {},
    "source": "Unstop",
@@ -530,6 +575,23 @@
    "type": "platform",
    "url": "https://unstop.com/hackathons/speed-demon-ii-golden-gate-grand-prix-hackathon-raptors-1842258",
    "work_mode": "Worldwide remote"
+  },
+  "https://unstop.com/hackathons/synapseforge-2026-autonomous-ai-code-sprint-youth-in-ai-1801661": {
+   "deadline": "2027-01-13",
+   "deadline_at": "2027-01-13T16:01:06+05:30",
+   "eligibility_confidence": "partially_confirmed",
+   "fingerprint": "autopilotmeetingin|synapseforge2026autonomousaicodesprint||20270113",
+   "first_seen": "2026-12-30",
+   "kind": "Hackathon",
+   "last_seen": "2026-12-30",
+   "org": "AutoPilotMeeting.in",
+   "reminders": {},
+   "source": "Unstop",
+   "status": "Potentially open — needs verification (platform listing)",
+   "title": "SynapseForge 2026: Autonomous AI & Code Sprint",
+   "type": "platform",
+   "url": "https://unstop.com/hackathons/synapseforge-2026-autonomous-ai-code-sprint-youth-in-ai-1801661",
+   "work_mode": "Online"
   },
   "https://unstop.com/hackathons/zenithon-20-zenith-of-hacks-burst-of-ideas-panimalar-engineering-college-pec-chennai-1891302": {
    "closed": false,
@@ -653,14 +715,15 @@
  },
  "runs": {
   "first_run": "2026-12-26",
-  "last_daily": "2026-12-29",
-  "last_scheduled_daily": "2026-12-29",
+  "last_daily": "2026-12-30",
+  "last_scheduled_daily": "2026-12-30",
   "last_weekly": "2026-12-27"
  },
  "seen_tech": {
   "https://arxiv.org/abs/2612.38043": "2026-12-26",
   "https://arxiv.org/abs/2612.40054": "2026-12-26",
   "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack": "2026-12-29",
+  "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong": "2026-12-30",
   "https://blog.python.org/2026/12/spe-refresh": "2026-12-28",
   "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents": "2026-12-26",
   "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini": "2026-12-28",
@@ -668,15 +731,19 @@
   "https://github.com/fastapi/fastapi/releases/tag/0.169.0": "2026-12-28",
   "https://github.com/fastapi/fastapi/releases/tag/0.170.0": "2026-12-29",
   "https://github.com/mirabase/mirabase": "2026-12-28",
+  "https://github.com/pytorch/pytorch/releases/tag/ciflow%2Fxpu%2F211900": "2026-12-30",
+  "https://github.com/pytorch/pytorch/releases/tag/ciflow%2Fxpu%2F211901": "2026-12-30",
   "https://github.com/pytorch/pytorch/releases/tag/trunk%2F13ad733645822ab20161fccf9f589d4e2851a994": "2026-12-26",
   "https://github.com/pytorch/pytorch/releases/tag/trunk%2F33dc661b8474714314db8615d5377c87b293f52c": "2026-12-26",
   "https://github.com/pytorch/pytorch/releases/tag/trunk%2F50ee84d60a045df8272a376b9e5389eddbd06316": "2026-12-27",
   "https://github.com/pytorch/pytorch/releases/tag/trunk%2F6edd71f5dd4960269510f8afa1a5d9889d270ca2": "2026-12-27",
   "https://github.com/pytorch/pytorch/releases/tag/viable%2Fstrict%2F1798449861": "2026-12-28",
   "https://github.com/pytorch/pytorch/releases/tag/viable%2Fstrict%2F1798518642": "2026-12-29",
+  "https://github.com/thom-heinrich/piratecontextprotocol": "2026-12-30",
   "https://github.com/vllm-project/vllm/releases/tag/v0.36.0": "2026-12-26",
   "https://github.com/walidboulanouar/freefall": "2026-12-27",
   "https://inside.java/2026/12/26/project-amber-whats-happening": "2026-12-27",
+  "https://inside.java/podcast/79": "2026-12-30",
   "https://openai.com/index/animating-worlds": "2026-12-26",
   "https://openai.com/index/chatgpt-financial-services-updates": "2026-12-26",
   "https://openai.com/index/surprising-agent-behavior-in-eim1": "2026-12-26",
@@ -827,6 +894,36 @@
    "score": 21,
    "title": "New repository: 51bodila/all-uncensored-ai",
    "url": "https://github.com/51bodila/all-uncensored-ai"
+  },
+  {
+   "date": "2026-12-30",
+   "score": 25,
+   "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+   "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/"
+  },
+  {
+   "date": "2026-12-30",
+   "score": 24,
+   "title": "PyTorch ciflow/xpu/211901: Update",
+   "url": "https://github.com/pytorch/pytorch/releases/tag/ciflow%2Fxpu%2F211901"
+  },
+  {
+   "date": "2026-12-30",
+   "score": 24,
+   "title": "PyTorch ciflow/xpu/211900",
+   "url": "https://github.com/pytorch/pytorch/releases/tag/ciflow%2Fxpu%2F211900"
+  },
+  {
+   "date": "2026-12-30",
+   "score": 24,
+   "title": "New repository: thom-heinrich/piratecontextprotocol",
+   "url": "https://github.com/thom-heinrich/piratecontextprotocol"
+  },
+  {
+   "date": "2026-12-30",
+   "score": 23,
+   "title": "Episode 79 “String Templates Are Hard” [AtA]",
+   "url": "https://inside.java/podcast/79/"
   }
  ],
  "version": 2
